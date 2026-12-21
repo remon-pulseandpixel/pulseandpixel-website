@@ -6,6 +6,10 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC, OUT = os.path.join(ROOT, "src"), os.path.join(ROOT, "site")
 DOMAIN = "https://pulseandpixel.nl"
 YEAR = datetime.date.today().year
+# Bezoekcijfers via Umami: zonder cookies, alleen op het echte domein, en niet bij Do Not Track.
+# Verandert een adres hieronder, pas dan ook de Content-Security-Policy in site/_headers aan.
+ANALYTICS = ('<script defer src="https://cloud.umami.is/script.js" data-website-id="feab4b4e-4e1e-4e69-82d0-818a17895ff0" '
+             'data-host-url="https://gateway.umami.is" data-domains="pulseandpixel.nl" data-exclude-search="true" data-do-not-track="true"></script>')
 
 PIXELS = '''<div aria-hidden="true" class="pp-beat pixels">
 <span></span><span></span><span style="background: #07BCD4"></span>
@@ -143,6 +147,7 @@ def shell(path, title, desc, body, robots):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 {ld}
+{ANALYTICS}
 </head>
 <body>
 <a class="skip" href="#main">Naar de inhoud</a>
