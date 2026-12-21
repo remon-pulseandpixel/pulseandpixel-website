@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Bouwt de statische Pulse & Pixel-site in ./site uit de fragmenten in ./src."""
-import os, re, html
+import os, re, html, datetime
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC, OUT = os.path.join(ROOT, "src"), os.path.join(ROOT, "site")
 DOMAIN = "https://pulseandpixel.nl"
+YEAR = datetime.date.today().year
 
 PIXELS = '''<div aria-hidden="true" class="pp-beat pixels">
 <span></span><span></span><span style="background: #07BCD4"></span>
@@ -167,7 +168,7 @@ def shell(path, title, desc, body, robots):
 <a href="/algemene-voorwaarden/">Algemene voorwaarden</a>
 </div>
 </div>
-<div class="bar"><div>© 2026 Pulse &amp; Pixel · KvK 97338664 · BTW NL005264117B51</div></div>
+<div class="bar"><div>© {YEAR} Pulse &amp; Pixel · KvK 97338664 · BTW NL005264117B51</div></div>
 </footer>
 </body>
 </html>
