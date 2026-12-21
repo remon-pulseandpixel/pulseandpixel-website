@@ -1,0 +1,26 @@
+# pulseandpixel.nl
+
+Bron van de website van Pulse & Pixel. Statische site, gebouwd met `build.py` en gehost op Netlify.
+
+## Waar staat wat
+
+- `src/`: de teksten per pagina (HTML-fragmenten)
+- `build.py`: header, footer, paginatitels en de complete pagina Diensten (staat daar als data)
+- `site/assets/`: opmaak (`css/style.css`), foto's en lettertypen
+- `site/_redirects` en `site/_headers`: doorverwijzingen en beveiliging
+- `netlify.toml`: vertelt Netlify hoe de site gebouwd wordt
+
+De HTML-pagina's, `sitemap.xml` en `robots.txt` in `site/` worden gegenereerd. Pas die niet met de hand aan.
+
+## Een wijziging doorvoeren
+
+1. Maak een branch en pas de bron aan. Zet niets rechtstreeks op `main`.
+2. Open een pull request. Netlify bouwt dan een voorbeeldversie.
+3. Na akkoord van Rémon: pull request samenvoegen met `main`. Dan gaat de wijziging live.
+
+Lokaal bouwen en bekijken: `python3 build.py` en daarna `python3 -m http.server -d site`.
+
+## Let op
+
+- Geen tracking, cookies of externe scripts. Verandert dat, dan moet ook de privacyverklaring worden aangepast.
+- Het contactformulier loopt via Netlify Forms. Houd de formuliernaam `contact` gelijk.

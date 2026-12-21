@@ -1,0 +1,41 @@
+<section style="max-width: 1200px; margin: 0 auto; padding: 80px 32px 104px; display: flex; flex-wrap: wrap; gap: 64px">
+<div style="flex: 1 1 420px; min-width: 0">
+<p class="eyebrow">Contact</p>
+<h1 style="margin: 0 0 24px; line-height: 1.0; font-weight: 500; letter-spacing: -0.03em">Laten we kennismaken.</h1>
+<p style="margin: 0 0 40px; font-size: 20px; color: #3D4247">Loop je ergens tegenaan, of heb je een idee dat je verder wilt brengen? In een gratis, vrijblijvend gesprek verkennen we samen waar de echte vraag zit en wat er nodig is. Haast? Bellen is het snelst.</p>
+<svg aria-hidden="true" viewBox="0 0 600 48" style="display: block; width: 100%; height: auto; overflow: visible; margin-bottom: 28px"><defs><linearGradient id="ppContactGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="600" y2="0"><stop offset="0" stop-color="#D80130"></stop><stop offset="1" stop-color="#07BCD4"></stop></linearGradient></defs><path d="M0 40 H180 L190 36 L198 40 H212 L220 46 L230 6 L240 44 L246 38 H260 L272 32 L282 40 H400" fill="none" stroke="#111111" stroke-width="1" stroke-linejoin="round"></path><g fill="url(#ppContactGrad)"><rect x="412" y="35" width="10" height="10"></rect><rect x="436" y="30" width="9" height="9"></rect><rect x="462" y="34" width="8" height="8"></rect><rect x="490" y="24" width="7" height="7"></rect><rect x="520" y="30" width="6" height="6"></rect><rect x="552" y="18" width="5" height="5"></rect><rect x="584" y="24" width="5" height="5"></rect></g></svg>
+<div class="contact-list">
+<div><span aria-hidden="true" style="background: #D80130"></span><a href="tel:+31615955884">+31 6 15 955 884</a></div>
+<div><span aria-hidden="true" style="background: #5E8FB0"></span><a href="mailto:remon@pulseandpixel.nl">remon@pulseandpixel.nl</a></div>
+<div><span aria-hidden="true" style="background: #07BCD4"></span><a href="https://www.linkedin.com/in/rdk94/" rel="noopener">LinkedIn</a></div>
+</div>
+</div>
+
+<form name="contact" method="POST" action="/bedankt/" data-netlify="true" netlify-honeypot="website" class="form">
+<input type="hidden" name="form-name" value="contact">
+<p class="hidden"><label>Niet invullen: <input name="website" tabindex="-1" autocomplete="off"></label></p>
+<div style="display: flex; align-items: center; gap: 18px; padding-bottom: 8px">
+<div style="flex: none; position: relative">
+<div aria-hidden="true" style="position: absolute; top: -8px; right: -14px; z-index: 1; display: grid; grid-template-columns: repeat(3, 8px); gap: 3px">
+<span></span><span></span><span style="width: 8px; height: 8px; background: #07BCD4"></span>
+<span></span><span style="width: 8px; height: 8px; background: #5E8FB0"></span><span></span>
+<span style="width: 8px; height: 8px; background: #D80130"></span><span></span><span></span>
+</div>
+<div class="avatar" style="width: 72px; height: 72px; box-shadow: 0 0 0 4px #fff"><img src="/assets/img/remon-avatar.webp" srcset="/assets/img/remon-avatar-120.webp 120w, /assets/img/remon-avatar.webp 240w" sizes="72px" width="240" height="238" alt=""></div>
+</div>
+<div><h2 style="margin: 0; font-size: 21px; font-weight: 500">Stuur me een bericht</h2><p style="margin: 0; color: #4A5056">Ik lees alles zelf en reageer zo snel mogelijk.</p></div>
+</div>
+<div class="row">
+<label>Voornaam *<input type="text" name="voornaam" required autocomplete="given-name"></label>
+<label>Achternaam<input type="text" name="achternaam" autocomplete="family-name"></label>
+</div>
+<label>E-mail *<input type="email" name="email" required autocomplete="email"></label>
+<div class="row">
+<label>Organisatie<input type="text" name="organisatie" autocomplete="organization"></label>
+<label>Telefoon<input type="tel" name="telefoon" autocomplete="tel"></label>
+</div>
+<label>Waar kan ik je mee helpen?<textarea name="bericht" rows="6"></textarea></label>
+<label class="check"><input type="checkbox" name="privacy" value="akkoord" required><span>Ik ga akkoord met de verwerking van mijn gegevens volgens de <a href="/privacy/">privacyverklaring</a>.</span></label>
+<button type="submit" class="btn btn-primary">Verstuur bericht</button>
+</form>
+</section>

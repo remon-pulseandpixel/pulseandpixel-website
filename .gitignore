@@ -1,0 +1,7 @@
+# Gegenereerd door build.py
+/site/**/*.html
+/site/sitemap.xml
+/site/robots.txt
+__pycache__/
+.DS_Store
+.netlify/

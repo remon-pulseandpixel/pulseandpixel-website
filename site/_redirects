@@ -1,0 +1,21 @@
+# Engelse subdomein (oude Wix-site) -> hoofddomein
+http://en.pulseandpixel.nl/*   https://pulseandpixel.nl/:splat  301!
+https://en.pulseandpixel.nl/*  https://pulseandpixel.nl/:splat  301!
+
+# Oude Wix-adressen -> nieuwe pagina's
+/strategie        /diensten/#strategie      301
+/coaching         /diensten/#coaching       301
+/training         /diensten/#facilitatie    301
+/realisatie       /diensten/#realisatie     301
+/testimonials     /#testimonials            301
+/over-rémon       /over-remon/              301
+/over-r%C3%A9mon  /over-remon/              301
+/over-ons         /over-remon/              301
+/inzichten        /                         301
+/inzichten/*      /                         301
+/blog/*           /                         301
+/post/*           /                         301
+/blank            /privacy/                 301
+/blank-3          /algemene-voorwaarden/    301
+/privacyverklaring      /privacy/                301
+/algemene-voorwaarden.html /algemene-voorwaarden/ 301
