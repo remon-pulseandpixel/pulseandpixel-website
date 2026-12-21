@@ -122,7 +122,7 @@ h1{font-size:72px}
 .form label.check{flex-direction:row;gap:12px;align-items:flex-start;font-size:15px;color:#4A5056;font-weight:300}
 .form label.check input{width:20px;height:20px;margin-top:2px;accent-color:#D80130;flex:none}
 .form button{align-self:flex-start}
-.hidden{display:none}
+.hidden,[hidden]{display:none!important}
 
 /* legal */
 .legal{max-width:760px;margin:0 auto;padding:80px 32px 104px}

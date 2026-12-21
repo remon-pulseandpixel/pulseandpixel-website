@@ -22,5 +22,7 @@ Lokaal bouwen en bekijken: `python3 build.py` en daarna `python3 -m http.server 
 
 ## Let op
 
-- Geen tracking, cookies of externe scripts. Verandert dat, dan moet ook de privacyverklaring worden aangepast.
+- **Deze repository is openbaar.** Zet er geen wachtwoorden, klantgegevens of nog niet goedgekeurde teksten in, ook niet in een branch of pull request.
+- Openbaar is nodig voor de voorbeeldversies: het gratis pakket van Netlify bouwt bij een privérepository geen wijzigingen van Claude.
+- Geen cookies en geen tracking. Het enige externe script is Umami voor de bezoekcijfers (instelling in `build.py`, toegestaan in `site/_headers`). Verandert dit, pas dan ook de privacyverklaring aan.
 - Het contactformulier loopt via Netlify Forms. Houd de formuliernaam `contact` gelijk.
