@@ -203,7 +203,7 @@ h1{font-size:72px}
   .strip p[style]{font-size:18px!important}.testimonial blockquote{font-size:18px}
 }
 @media (min-width:761px) and (max-width:1000px){
-  .site-footer .logo{height:72px}
+  .site-footer .logo{height:72px}.site-footer .col.muted{flex-basis:100%;flex-direction:row;gap:24px}
   h1{font-size:50px!important}
   .hero{display:grid!important;grid-template-columns:minmax(0,8fr) minmax(0,5fr);gap:40px!important}.hero-over{align-items:start!important}
   .hero .pixels{right:6%;grid-template-columns:repeat(3,16px);gap:5px}.hero .pixels span{width:16px;height:16px}
@@ -270,5 +270,6 @@ h1{font-size:72px}
 @media print{
   .site-header{position:static}.nav,.nav-cta,.btn,.form,.pixels,.site-footer nav,.skip{display:none!important}
   .svc,.card,.cta,.testimonial,.exp li{break-inside:avoid}.quote-block{background:none;color:#111;border:1px solid #111}.quote-block p{color:#111!important}
+  .num{color:#111!important;border:1px solid #111}
   [hidden].steps{display:grid!important}
 }
