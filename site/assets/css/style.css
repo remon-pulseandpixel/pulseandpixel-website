@@ -61,6 +61,9 @@ h1{font-size:72px}
 .cta{background:#F2F6F8;border-radius:28px;padding:88px 32px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px}
 .cta h2{margin:8px 0 0;font-size:56px;line-height:1.05;font-weight:500;letter-spacing:-.03em;max-width:760px}
 .cta p{margin:0;font-size:20px;color:#3D4247;max-width:580px}
+.cta-split{padding:72px 64px;flex-direction:row;flex-wrap:wrap;justify-content:space-between;text-align:left;gap:32px 48px}
+.cta-text{flex:1 1 480px;min-width:0}.cta-split h2{margin:0 0 16px;font-size:48px}
+.cta-actions{display:flex;flex-wrap:wrap;gap:16px}
 .avatar{width:104px;height:104px;border-radius:50%;overflow:hidden;background:#fff;position:relative;box-shadow:0 0 0 6px #fff;flex:none}
 .avatar img{position:absolute;left:0;bottom:0;width:100%;height:auto}
 
@@ -115,8 +118,9 @@ h1{font-size:72px}
 .exp li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 56px;padding:28px 0;border-bottom:1px solid #E3E6E9}
 .exp h3{margin:0 0 4px;font-size:24px;line-height:1.3;font-weight:500}
 .exp p{margin:0}.exp li > p{font-size:19px;color:#3D4247}
-.proof{margin:0;max-width:860px}
-.proof blockquote{margin:0 0 20px;font-size:30px;line-height:1.35;letter-spacing:-.01em;text-wrap:balance}
+.proof{margin:0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;gap:20px 56px}
+.proof svg{display:block;width:100%;max-width:300px;height:auto;overflow:visible}
+.proof blockquote{grid-column:2;grid-row:1/3;margin:0;font-size:28px;line-height:1.35;letter-spacing:-.01em;text-wrap:balance}
 .proof figcaption{color:#5A6066;font-size:15px}.proof strong{color:#111;font-weight:500;font-size:17px}
 .values{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:32px}
 .values div{display:flex;flex-direction:column;gap:10px}
@@ -193,7 +197,7 @@ h1{font-size:72px}
 @media (max-width:1000px){
   h1{font-size:56px!important}
   .h2,.svc-title h2{font-size:40px}
-  .cta h2{font-size:44px}
+  .cta h2{font-size:40px}.cta-split{padding:56px 40px}
   .quote{font-size:32px}
   .services{grid-template-columns:repeat(2,minmax(0,1fr))}
   .grid3{grid-template-columns:minmax(0,1fr)}
@@ -203,6 +207,7 @@ h1{font-size:72px}
   .strip p[style]{font-size:18px!important}.testimonial blockquote{font-size:18px}
 }
 @media (min-width:761px) and (max-width:1000px){
+  .quote-block{flex-wrap:nowrap;padding:44px 40px;gap:36px}.quote-block > div:first-child{flex:1 1 0!important}.portrait{flex:0 0 200px!important}
   .site-footer .logo{height:72px}.site-footer .col.muted{flex-basis:100%;flex-direction:row;gap:24px}
   h1{font-size:50px!important}
   .hero{display:grid!important;grid-template-columns:minmax(0,8fr) minmax(0,5fr);gap:40px!important}.hero-over{align-items:start!important}
@@ -239,6 +244,7 @@ h1{font-size:72px}
   h1{font-size:42px!important}
   .h2,.svc-title h2{font-size:34px}
   .cta{padding:56px 20px}.cta h2{font-size:34px}
+  .cta-split{padding:40px 24px;gap:24px}.cta-text{flex-basis:100%}.cta-actions{gap:10px}.cta-actions .btn{padding:14px 16px}
   .quote-block{padding:36px 24px}.quote{font-size:27px}
   .svc{padding:28px 20px;gap:32px}
   .icon-tile{width:72px;height:72px;border-radius:20px}.icon-tile svg{width:42px;height:42px}
@@ -253,7 +259,7 @@ h1{font-size:72px}
   .results .btn{width:100%;text-align:center;padding:15px 20px}
   .form{padding:28px 20px}
   .exp li{grid-template-columns:minmax(0,1fr);padding:22px 0}.exp li > p{font-size:17px}
-  .proof blockquote{font-size:23px}
+  .proof{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:18px}.proof blockquote{grid-column:auto;grid-row:auto;font-size:23px}
   .values{gap:20px}.values div{display:grid;grid-template-columns:12px minmax(0,1fr);gap:2px 14px;align-items:center}.values p{grid-column:2}
   .legal{padding:56px 20px 80px}.legal h1{font-size:min(42px,10.6vw)!important}
   .site-footer .in{padding:40px 20px}.site-footer .logo{height:84px}

@@ -17,13 +17,16 @@ PIXELS = '''<div aria-hidden="true" class="pp-beat pixels">
 <span style="background: #D80130"></span><span></span><span></span>
 </div>'''
 
-def cta(title, text):
+def cta(title, text, foto=False):
+    avatar = '<div class="avatar"><img src="/assets/img/remon-avatar.webp" srcset="/assets/img/remon-avatar-120.webp 120w, /assets/img/remon-avatar.webp 240w" sizes="104px" width="240" height="238" loading="lazy" alt=""></div>' if foto else ""
     return f'''<section style="max-width: 1200px; margin: 0 auto; padding: 0 32px 104px">
-<div class="cta">
-<div class="avatar"><img src="/assets/img/remon-avatar.webp" srcset="/assets/img/remon-avatar-120.webp 120w, /assets/img/remon-avatar.webp 240w" sizes="104px" width="240" height="238" alt=""></div>
+<div class="cta cta-split">
+{avatar}
+<div class="cta-text">
 <h2>{title}</h2>
 <p>{text}</p>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 8px">
+</div>
+<div class="cta-actions">
 <a href="/contact/" class="btn btn-primary">Kennismaken</a>
 <a href="tel:+31615955884" class="btn btn-secondary">Bel 06 15 955 884</a>
 </div>
@@ -101,7 +104,7 @@ def diensten():
 </article>
 </section>''')
     out.append('<div style="height: 52px"></div>')
-    out.append(cta("Benieuwd welke aanpak past?", "Vertel waar je staat en waar je naartoe wilt. In een gratis kennismaking kijken we samen wat er nodig is."))
+    out.append(cta("Benieuwd welke aanpak past?", "Vertel waar je staat en waar je naartoe wilt. In een gratis kennismaking kijken we samen wat er nodig is.", foto=True))
     out.append('<script src="/assets/js/diensten.js"></script>')
     return "\n\n".join(out)
 
