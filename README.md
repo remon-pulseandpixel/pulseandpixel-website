@@ -6,7 +6,7 @@ Bron van de website van Pulse & Pixel. Statische site, gebouwd met `build.py` en
 
 - `src/`: de teksten per pagina (HTML-fragmenten)
 - `build.py`: header, footer, paginatitels en de complete pagina Diensten (staat daar als data)
-- `site/assets/`: opmaak (`css/style.css`), foto's en lettertypen
+- `site/assets/`: opmaak (`css/style.css`), foto's, lettertypen en kleine scripts (`js/`)
 - `site/_redirects` en `site/_headers`: doorverwijzingen en beveiliging
 - `netlify.toml`: vertelt Netlify hoe de site gebouwd wordt
 

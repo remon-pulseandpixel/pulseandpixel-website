@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Bouwt de statische Pulse & Pixel-site in ./site uit de fragmenten in ./src."""
-import os, re, html, datetime
+import os, re, html, json, datetime
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC, OUT = os.path.join(ROOT, "src"), os.path.join(ROOT, "site")
@@ -103,7 +103,13 @@ def diensten():
 <a href="/contact/" class="btn btn-secondary">{s["ask"]}</a></div>
 </article>
 </section>''')
-    out.append('<div style="height: 52px"></div>')
+    out.append('''<section style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 104px">
+<figure class="proof">
+<svg aria-hidden="true" viewBox="0 0 300 24"><path d="M0 20 H40 L48 17 L54 20 H64 L70 23 L78 3 L86 22 L91 18 H102 L112 15 L120 20 H300" fill="none" stroke="#D80130" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path></svg>
+<blockquote>“Rémon combineert strategisch inzicht met een hands-on mentaliteit, waardoor we in korte tijd grote stappen konden zetten.”</blockquote>
+<figcaption><strong>Peter van de Kraats</strong><br>Eigenaar, SpareParts Watches</figcaption>
+</figure>
+</section>''')
     out.append(cta("Benieuwd welke aanpak past?", "Je hoeft nog niet te kiezen. Vertel me wat er speelt, dan bekijken we in een gratis gesprek wat er nodig is.", foto=True))
     out.append('<script src="/assets/js/diensten.js"></script>')
     return "\n\n".join(out)
@@ -119,14 +125,31 @@ def read(n): return fill(open(os.path.join(SRC, n), encoding="utf-8").read())
 FOOTER_CONTACT = read("footer-contact.html")
 CSS = re.sub(r"\s*\n\s*", "", re.sub(r"/\*.*?\*/", "", open(os.path.join(OUT, "assets/css/style.css"), encoding="utf-8").read(), flags=re.S))
 
+# Gegevens voor zoekmachines (schema.org)
+ORG = {
+ "@type": "ProfessionalService", "@id": DOMAIN + "/#organisatie", "name": "Pulse & Pixel", "url": DOMAIN + "/",
+ "logo": DOMAIN + "/assets/img/logo-tagline.svg", "image": DOMAIN + "/assets/img/og-image.jpg",
+ "founder": {"@type": "Person", "name": "Rémon", "jobTitle": "Oprichter", "url": DOMAIN + "/over-remon/", "sameAs": ["https://www.linkedin.com/in/rdk94/"]},
+ "description": "Innovatie en optimalisatie met een hartslag: strategie, coaching, facilitatie en realisatie.",
+ "telephone": "+31615955884", "address": {"@type": "PostalAddress", "addressLocality": "Rotterdam", "addressCountry": "NL"},
+}
+
 def shell(path, title, desc, body, robots):
     current = ' aria-current="page"'
     nav = "\n".join(f'<a href="{h}"{current if h == path else ""}>{n}</a>' for h, n in NAV)
     foot_nav = "\n".join(f'<a href="{h}"{current if h == path else ""}>{n}</a>' for h, n in NAV[1:])
     url = DOMAIN + path
+    data = [ORG] if path in ("/", "/diensten/") else []
+    if path == "/diensten/":
+        data += [{"@type": "Service", "name": d["name"], "description": d["intro"], "url": f"{url}#{d['id']}", "provider": {"@id": ORG["@id"]}, "areaServed": "NL"} for d in SERVICES]
+    kruimel = dict(NAV).get(path)
+    if kruimel and path != "/":
+        data.append({"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": DOMAIN + "/"},
+            {"@type": "ListItem", "position": 2, "name": kruimel, "item": url}]})
     ld = ""
-    if path == "/":
-        ld = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Pulse & Pixel","url":"https://pulseandpixel.nl/","logo":"https://pulseandpixel.nl/assets/img/logo-tagline.svg","image":"https://pulseandpixel.nl/assets/img/og-image.jpg","founder":{"@type":"Person","name":"Rémon","jobTitle":"Oprichter","url":"https://pulseandpixel.nl/over-remon/","sameAs":["https://www.linkedin.com/in/rdk94/"]},"description":"Innovatie en optimalisatie met een hartslag: strategie, coaching, facilitatie en realisatie.","telephone":"+31615955884","address":{"@type":"PostalAddress","addressLocality":"Rotterdam","addressCountry":"NL"}}</script>'
+    if data:
+        ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": data}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c") + "</script>"
     return f'''<!doctype html>
 <html lang="nl">
 <head>
@@ -152,7 +175,7 @@ def shell(path, title, desc, body, robots):
 <meta property="og:image" content="{DOMAIN}/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Pulse &amp; Pixel, innovatie en optimalisatie met een hartslag">
+<meta property="og:image:alt" content="Logo van Pulse &amp; Pixel, innovatie en optimalisatie met een hartslag, naast een foto van Rémon op een kruk">
 <meta name="twitter:card" content="summary_large_image">
 {ld}
 {ANALYTICS}
@@ -205,7 +228,7 @@ NOTFOUND = '''<section style="max-width: 1200px; margin: 0 auto; padding: 104px 
 <p class="eyebrow">404</p>
 <h1 style="margin: 0 0 24px; line-height: 1.0; font-weight: 500; letter-spacing: -0.03em">Deze pagina heeft geen hartslag.</h1>
 <p style="margin: 0 0 36px; font-size: 20px; color: #3D4247; max-width: 560px">De pagina die je zoekt bestaat niet (meer). Misschien vind je het via een van deze links.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 16px"><a href="/" class="btn btn-primary">Naar home</a><a href="/diensten/" class="btn btn-secondary">Bekijk diensten</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px"><a href="/" class="btn btn-primary">Naar home</a><a href="/diensten/" class="btn btn-secondary">Bekijk diensten</a><a href="/contact/" class="btn btn-secondary">Contact</a></div>
 </section>'''
 
 PAGES = [
