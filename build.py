@@ -43,7 +43,7 @@ SERVICES = [
  dict(id="strategie", name="Strategie", color="#D80130", fg="#ffffff", sub="Als de richting niet scherp is", ask="Bespreek je strategische vraag",
   intro="Strategie begint bij mensen: je klanten, je medewerkers en wat jullie samen willen bereiken. Geen dik rapport dat in de la verdwijnt, maar slimme keuzes en een koers die je team herkent en kan uitvoeren. Technologie is daarbij een middel, nooit het doel.",
   recog=["Je markt verandert snel, maar de richting is niet scherp.","Visie, processen en klantbeleving sluiten niet aan.","Veel losse initiatieven, maar weinig samenhang."],
-  steps=[("Essentie","We starten bij jullie waarden, cultuur en ambitie, en bij wat klanten en medewerkers echt nodig hebben."),("Analyse","Scherp kijken naar wat werkt en wat niet: oorzaken in plaats van symptomen."),("Samen kiezen","Met het team aan tafel maken we keuzes: schrappen wat niet bijdraagt, versterken wat werkt."),("Vertalen naar actie","De koers wordt een concreet plan met haalbare stappen. Waar nodig blijf ik betrokken bij de uitvoering.")],
+  steps=[("Essentie","We starten bij jullie waarden, cultuur en ambitie, en bij wat klanten en medewerkers echt nodig hebben."),("Analyse","We kijken scherp naar wat werkt en wat niet: oorzaken in plaats van symptomen."),("Samen kiezen","Met het team aan tafel maken we keuzes: schrappen wat niet bijdraagt, versterken wat werkt."),("Vertalen naar actie","De koers wordt een concreet plan met haalbare stappen. Waar nodig blijf ik betrokken bij de uitvoering.")],
   results=["Een heldere koers en positionering","Een verhaal dat team en klanten begrijpen","Concrete stappen, klaar om uit te voeren"]),
  dict(id="coaching", name="Coaching", color="#8A4A78", fg="#ffffff", sub="Als je als leider vooral op wilskracht draait", ask="Maak kennis voor coaching",
   intro="Coaching voor leiders in tijden van verandering en hoge verwachtingen. Eerlijk en confronterend waar nodig, altijd constructief. Leiderschap zie ik niet als functie, maar als gedrag dat van binnenuit mag groeien.",
@@ -53,13 +53,13 @@ SERVICES = [
  dict(id="facilitatie", name="Facilitatie", color="#5E8FB0", fg="#111111", sub="Als verandering weerstand oproept", ask="Bespreek een sessie of training",
   intro="Innovatie werkt pas als medewerkers de verandering begrijpen en erachter staan. Daarom train ik teams en begeleid ik de sessies waarin het echte gesprek gevoerd wordt: interactief, op maat en het liefst op locatie.",
   recog=["Verandering wordt opgelegd en roept weerstand op.","Afdelingen spreken elk hun eigen taal en praten langs elkaar heen.","Sessies leveren veel gepraat op, maar weinig afspraken."],
-  steps=[("Voorbereiden","We bepalen samen het doel, de deelnemers en de vorm: training, workshop, strategiesessie of heidag."),("Faciliteren","Een heldere structuur waarin iedereen aan het woord komt, ook de stillere stemmen."),("Verdiepen","Trainingen over leiderschap bij innovatie, verandering begeleiden, klantgerichtheid en gezonde adoptie van technologie."),("Vastleggen","Elke sessie eindigt met concrete afspraken en een duidelijke vervolgstap.")],
+  steps=[("Voorbereiden","We bepalen samen het doel, de deelnemers en de vorm: training, workshop, strategiesessie of heidag."),("Faciliteren","Een heldere structuur waarin iedereen aan het woord komt, ook de stillere stemmen."),("Verdiepen","Trainingen over leiderschap bij innovatie, verandering begeleiden, klantgerichtheid en gezond omgaan met nieuwe technologie."),("Vastleggen","Elke sessie eindigt met concrete afspraken en een duidelijke vervolgstap.")],
   results=["Een gedeelde taal over innovatie","Draagvlak in plaats van weerstand","Afspraken waar het team achter staat"]),
  dict(id="realisatie", name="Realisatie", color="#07BCD4", fg="#111111", sub="Als er plannen liggen, maar de uitvoering stokt", ask="Bespreek je project",
-  intro="Ik help plannen omzetten in blijvende resultaten: als brug tussen visie en de dagelijkse praktijk, met mensen als middelpunt van de verandering.",
+  intro="Ik zet plannen om in resultaten die blijven. Daarvoor verbind ik de visie met de dagelijkse praktijk, met oog voor de mensen die het moeten doen.",
   recog=["Er liggen ambitieuze plannen, maar de uitvoering stokt.","Verandering loopt vertraging op en niemand trekt de kar.","Een nieuw systeem moet landen bij alle betrokkenen."],
-  steps=[("Rol kiezen","Projectleider, implementatiepartner of interim-/verandermanager. Langdurig, per project of tijdelijk."),("Implementeren","Systemen en technologie invoeren en klantprocessen verbeteren, met Lean als gereedschap."),("Meenemen","Medewerkers en klanten blijven in beeld, zodat cultuur en gedrag meebewegen."),("Borgen","Een heldere overdracht, zodat het resultaat blijft staan als ik weer weg ben.")],
-  results=["Plannen die echt worden uitgevoerd","Verandering die landt bij mensen","Een geborgd resultaat"]),
+  steps=[("Rol kiezen","We spreken af wat er nodig is: een projectleider, implementatiepartner, interim-manager of verandermanager. Langdurig, per project of tijdelijk."),("Implementeren","Ik voer systemen en technologie in en verbeter klantprocessen, met Lean als gereedschap."),("Meenemen","Medewerkers en klanten blijven in beeld, zodat cultuur en gedrag meebewegen."),("Borgen","Ik zorg voor een heldere overdracht, zodat het resultaat blijft staan als ik weer weg ben.")],
+  results=["Plannen die echt worden uitgevoerd","Verandering die landt bij mensen","Een heldere overdracht aan je team"]),
 ]
 CHECK = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="{c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5l3.5 3.5 7.5-8"></path></svg>'
 
@@ -104,7 +104,7 @@ def diensten():
 </article>
 </section>''')
     out.append('<div style="height: 52px"></div>')
-    out.append(cta("Benieuwd welke aanpak past?", "Vertel waar je staat en waar je naartoe wilt. In een gratis kennismaking kijken we samen wat er nodig is.", foto=True))
+    out.append(cta("Benieuwd welke aanpak past?", "Je hoeft nog niet te kiezen. Vertel me wat er speelt, dan bekijken we in een gratis gesprek wat er nodig is.", foto=True))
     out.append('<script src="/assets/js/diensten.js"></script>')
     return "\n\n".join(out)
 
@@ -209,10 +209,10 @@ NOTFOUND = '''<section style="max-width: 1200px; margin: 0 auto; padding: 104px 
 </section>'''
 
 PAGES = [
- ("/", "index.html", "Pulse & Pixel | Innovatie en optimalisatie met een hartslag", "Strategie, coaching, facilitatie en realisatie. Rémon helpt organisaties digitaal vernieuwen zonder de mens uit het oog te verliezen.", read("home.html"), "index,follow"),
- ("/diensten/", "diensten/index.html", "Diensten | Pulse & Pixel", "Van richting bepalen tot het werk afmaken: strategie, coaching, facilitatie en realisatie, altijd met het team erbij.", diensten(), "index,follow"),
- ("/over-remon/", "over-remon/index.html", "Over Rémon | Pulse & Pixel", "Iemand van de inhoud én van de mensen: ervaring als COO, innovator, product owner en projectmanager, aangevuld met NLP en systemisch werken.", read("over-remon.html"), "index,follow"),
- ("/contact/", "contact/index.html", "Contact | Pulse & Pixel", "Vraag een gratis, vrijblijvende kennismaking aan met Pulse & Pixel. Bel 06 15 955 884 of stuur een bericht.", read("contact.html"), "index,follow"),
+ ("/", "index.html", "Pulse & Pixel | Innovatie en optimalisatie met een hartslag", "Strategie, coaching, facilitatie en realisatie. Rémon helpt organisaties digitaal vernieuwen, met oog voor de mensen die ermee werken.", read("home.html"), "index,follow"),
+ ("/diensten/", "diensten/index.html", "Strategie, coaching, facilitatie en realisatie | Pulse & Pixel", "Van richting bepalen tot het werk afmaken: strategie, coaching, facilitatie en realisatie, altijd met het team erbij.", diensten(), "index,follow"),
+ ("/over-remon/", "over-remon/index.html", "Over Rémon, oprichter van Pulse & Pixel", "Iemand van de inhoud én van de mensen: ervaring als COO, innovator, product owner en projectmanager, aangevuld met NLP en systemisch werken.", read("over-remon.html"), "index,follow"),
+ ("/contact/", "contact/index.html", "Contact en gratis kennismaken | Pulse & Pixel", "Vraag een gratis, vrijblijvende kennismaking aan met Pulse & Pixel. Bel 06 15 955 884 of stuur een bericht.", read("contact.html"), "index,follow"),
  ("/privacy/", "privacy/index.html", "Privacyverklaring | Pulse & Pixel", "Hoe Pulse & Pixel omgaat met je persoonsgegevens.", read("privacy.html"), "index,follow"),
  ("/algemene-voorwaarden/", "algemene-voorwaarden/index.html", "Algemene voorwaarden | Pulse & Pixel", "De algemene voorwaarden van Pulse & Pixel.", read("voorwaarden.html"), "index,follow"),
  ("/bedankt/", "bedankt/index.html", "Bedankt | Pulse & Pixel", "Bedankt voor je bericht.", BEDANKT, "noindex"),
