@@ -19,7 +19,7 @@ PIXELS = '''<div aria-hidden="true" class="pp-beat pixels">
 
 def cta(title, text, foto=False):
     avatar = '<div class="avatar"><img src="/assets/img/remon-avatar.webp" srcset="/assets/img/remon-avatar-120.webp 120w, /assets/img/remon-avatar.webp 240w" sizes="104px" width="240" height="238" loading="lazy" alt=""></div>' if foto else ""
-    return f'''<section style="max-width: 1200px; margin: 0 auto; padding: 0 32px 104px">
+    return f'''<section class="wrap pb-l">
 <div class="cta cta-split">
 {avatar}
 <div class="cta-text">
@@ -66,10 +66,10 @@ CHECK = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill
 def diensten():
     route_svg = '<svg aria-hidden="true" viewBox="0 0 1136 40"><defs><linearGradient id="ppRouteGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1136" y2="0"><stop offset="0.02" stop-color="#D80130"></stop><stop offset="0.27" stop-color="#8A4A78"></stop><stop offset="0.53" stop-color="#5E8FB0"></stop><stop offset="0.78" stop-color="#07BCD4"></stop></linearGradient></defs><path d="M20 20 H132 L140 16 L146 20 H154 L160 24 L168 4 L176 23 L181 18 H190 L200 14 L208 20 H422 L430 16 L436 20 H444 L450 24 L458 4 L466 23 L471 18 H480 L490 14 L498 20 H712 L720 16 L726 20 H734 L740 24 L748 4 L756 23 L761 18 H770 L780 14 L788 20 H906" fill="none" stroke="url(#ppRouteGrad)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><g fill="#07BCD4"><rect x="920" y="15" width="10" height="10"></rect><rect x="944" y="10" width="9" height="9"></rect><rect x="970" y="16" width="8" height="8"></rect><rect x="998" y="6" width="7" height="7"></rect><rect x="1028" y="12" width="6" height="6"></rect><rect x="1060" y="2" width="5" height="5"></rect><rect x="1094" y="8" width="5" height="5"></rect><rect x="1126" y="0" width="4" height="4"></rect></g></svg>'
     nodes = "\n".join(f'<a href="#{s["id"]}"><span class="num" style="background: {s["color"]}; color: {s["fg"]}">{i}</span><strong>{s["name"]}</strong><span>{s["sub"]}</span></a>' for i, s in enumerate(SERVICES, 1))
-    out = [f'''<section style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 56px">
-<h1 style="margin: 0 0 24px; line-height: 1.0; font-weight: 500; letter-spacing: -0.03em; max-width: 900px">Van richting bepalen tot het werk afmaken.</h1>
-<p style="margin: 0 0 40px; font-size: 20px; color: #3D4247; max-width: 640px">Een plan zonder uitvoering blijft papier. Uitvoering zonder plan is rennen zonder richting. Daarom help ik met allebei: los inzetbaar of als één traject, altijd met het team erbij.</p>
-<h2 class="kicker" id="kies" style="margin-bottom: 24px">Waar herken je jezelf in?</h2>
+    out = [f'''<section class="wrap pt-top pb-s">
+<h1>Van richting bepalen tot het werk afmaken.</h1>
+<p class="lead mb-l">Een plan zonder uitvoering blijft papier. Uitvoering zonder plan is rennen zonder richting. Daarom help ik met allebei: los inzetbaar of als één traject, altijd met het team erbij.</p>
+<h2 class="kicker" id="kies">Waar herken je jezelf in?</h2>
 <nav aria-labelledby="kies" class="route">
 {route_svg}
 {nodes}
@@ -83,7 +83,7 @@ def diensten():
             line = f'<i aria-hidden="true" style="background: {c}"></i>' if i < 4 else ""
             steps.append(f'<li><div><span class="num" style="background: {c}; color: {s["fg"]}">{i}</span>{line}</div><strong>{t}</strong><span>{d}</span></li>')
         res = "\n".join(f'<li>{CHECK.format(c=c)}{r}</li>' for r in s["results"])
-        out.append(f'''<section id="{s["id"]}" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 24px">
+        out.append(f'''<section class="wrap pb-xs" id="{s["id"]}">
 <article class="svc">
 <div class="svc-head">
 <div class="svc-intro">
@@ -103,7 +103,7 @@ def diensten():
 <a href="/contact/" class="btn btn-secondary">{s["ask"]}</a></div>
 </article>
 </section>''')
-    out.append('''<section style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 104px">
+    out.append('''<section class="wrap pt-m pb-l">
 <figure class="proof">
 <svg aria-hidden="true" viewBox="0 0 300 24"><path d="M0 20 H40 L48 17 L54 20 H64 L70 23 L78 3 L86 22 L91 18 H102 L112 15 L120 20 H300" fill="none" stroke="#D80130" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path></svg>
 <blockquote>“Rémon combineert strategisch inzicht met een hands-on mentaliteit, waardoor we in korte tijd grote stappen konden zetten.”</blockquote>
@@ -213,22 +213,22 @@ def shell(path, title, desc, body, robots):
 </html>
 '''
 
-BEDANKT = '''<section style="max-width: 1200px; margin: 0 auto; padding: 104px 32px">
+BEDANKT = '''<section class="wrap pt-l pb-l">
 <div class="cta">
 <div class="avatar"><img src="/assets/img/remon-avatar.webp" srcset="/assets/img/remon-avatar-120.webp 120w, /assets/img/remon-avatar.webp 240w" sizes="104px" width="240" height="238" alt=""></div>
-<h1 style="margin: 8px 0 0; line-height: 1.05; font-weight: 500; letter-spacing: -0.03em">Bedankt voor je bericht!</h1>
-<p>Ik lees het zelf en neem contact met je op om een moment te kiezen. Haast? Bel me gerust op <a href="tel:+31615955884" style="white-space: nowrap">06 15 955 884</a>.</p>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 8px">
+<h1>Bedankt voor je bericht!</h1>
+<p>Ik lees het zelf en neem contact met je op om een moment te kiezen. Haast? Bel me gerust op <a class="nowrap" href="tel:+31615955884">06 15 955 884</a>.</p>
+<div class="btns btns-mid">
 <a href="/" class="btn btn-primary">Terug naar home</a>
 <a href="/over-remon/" class="btn btn-secondary">Meer over mij</a>
 </div>
 </div>
 </section>'''
-NOTFOUND = '''<section style="max-width: 1200px; margin: 0 auto; padding: 104px 32px">
+NOTFOUND = '''<section class="wrap pt-l pb-l">
 <p class="eyebrow">404</p>
-<h1 style="margin: 0 0 24px; line-height: 1.0; font-weight: 500; letter-spacing: -0.03em">Deze pagina heeft geen hartslag.</h1>
-<p style="margin: 0 0 36px; font-size: 20px; color: #3D4247; max-width: 560px">De pagina die je zoekt bestaat niet (meer). Misschien vind je het via een van deze links.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 16px"><a href="/" class="btn btn-primary">Naar home</a><a href="/diensten/" class="btn btn-secondary">Bekijk diensten</a><a href="/contact/" class="btn btn-secondary">Contact</a></div>
+<h1>Deze pagina heeft geen hartslag.</h1>
+<p class="lead mb-l">De pagina die je zoekt bestaat niet (meer). Misschien vind je het via een van deze links.</p>
+<div class="btns"><a href="/" class="btn btn-primary">Naar home</a><a href="/diensten/" class="btn btn-secondary">Bekijk diensten</a><a href="/contact/" class="btn btn-secondary">Contact</a></div>
 </section>'''
 
 PAGES = [
