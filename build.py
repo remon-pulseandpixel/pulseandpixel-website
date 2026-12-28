@@ -37,22 +37,22 @@ ICONS = {
  "realisatie": '<path d="M6 48h12V38h12V28h12V18"></path><path d="M42 18V6"></path><path d="M42 6h10l-3 4 3 4H42"></path>',
 }
 SERVICES = [
- dict(id="strategie", name="Strategie", color="#D80130", fg="#ffffff", sub="Richting bepalen", ask="Bespreek je strategische vraag",
+ dict(id="strategie", name="Strategie", color="#D80130", fg="#ffffff", sub="Als de richting niet scherp is", ask="Bespreek je strategische vraag",
   intro="Strategie begint bij mensen: je klanten, je medewerkers en wat jullie samen willen bereiken. Geen dik rapport dat in de la verdwijnt, maar slimme keuzes en een koers die je team herkent en kan uitvoeren. Technologie is daarbij een middel, nooit het doel.",
   recog=["Je markt verandert snel, maar de richting is niet scherp.","Visie, processen en klantbeleving sluiten niet aan.","Veel losse initiatieven, maar weinig samenhang."],
   steps=[("Essentie","We starten bij jullie waarden, cultuur en ambitie, en bij wat klanten en medewerkers echt nodig hebben."),("Analyse","Scherp kijken naar wat werkt en wat niet: oorzaken in plaats van symptomen."),("Samen kiezen","Met het team aan tafel maken we keuzes: schrappen wat niet bijdraagt, versterken wat werkt."),("Vertalen naar actie","De koers wordt een concreet plan met haalbare stappen. Waar nodig blijf ik betrokken bij de uitvoering.")],
   results=["Een heldere koers en positionering","Een verhaal dat team en klanten begrijpen","Concrete stappen, klaar om uit te voeren"]),
- dict(id="coaching", name="Coaching", color="#8A4A78", fg="#ffffff", sub="Leiders laten groeien", ask="Maak kennis voor coaching",
+ dict(id="coaching", name="Coaching", color="#8A4A78", fg="#ffffff", sub="Als je als leider vooral op wilskracht draait", ask="Maak kennis voor coaching",
   intro="Coaching voor leiders in tijden van verandering en hoge verwachtingen. Eerlijk en confronterend waar nodig, altijd constructief. Leiderschap zie ik niet als functie, maar als gedrag dat van binnenuit mag groeien.",
   recog=["Communicatie hapert en besluiten gaan te traag.","De uitvoering blijft achter bij de verwachtingen.","Je draait op wilskracht, zonder ruimte voor reflectie."],
   steps=[("Intake","Eén-op-één, vertrouwelijk en face-to-face. We maken je vraag helder en bepalen wat je wilt bereiken."),("Reflectie","Eerlijke gesprekken en heldere spiegels: waar sta je en wat houdt je tegen?"),("Richting","Je kiest wat bij jou past, met oog voor het effect op je team en je klanten."),("Plan","We sluiten af met een realistisch plan en concrete vervolgstappen.")],
   results=["Meer zelfinzicht en overzicht","Keuzes die bij jou passen","Leiderschap dat rust uitstraalt"]),
- dict(id="facilitatie", name="Facilitatie", color="#5E8FB0", fg="#111111", sub="Teams meenemen", ask="Bespreek een sessie of training",
+ dict(id="facilitatie", name="Facilitatie", color="#5E8FB0", fg="#111111", sub="Als verandering weerstand oproept", ask="Bespreek een sessie of training",
   intro="Innovatie werkt pas als medewerkers de verandering begrijpen en erachter staan. Daarom train ik teams en begeleid ik de sessies waarin het echte gesprek gevoerd wordt: interactief, op maat en het liefst op locatie.",
   recog=["Verandering wordt opgelegd en roept weerstand op.","Afdelingen spreken elk hun eigen taal en praten langs elkaar heen.","Sessies leveren veel gepraat op, maar weinig afspraken."],
   steps=[("Voorbereiden","We bepalen samen het doel, de deelnemers en de vorm: training, workshop, strategiesessie of heidag."),("Faciliteren","Een heldere structuur waarin iedereen aan het woord komt, ook de stillere stemmen."),("Verdiepen","Trainingen over leiderschap bij innovatie, verandering begeleiden, klantgerichtheid en gezonde adoptie van technologie."),("Vastleggen","Elke sessie eindigt met concrete afspraken en een duidelijke vervolgstap.")],
   results=["Een gedeelde taal over innovatie","Draagvlak in plaats van weerstand","Afspraken waar het team achter staat"]),
- dict(id="realisatie", name="Realisatie", color="#07BCD4", fg="#111111", sub="Het werk afmaken", ask="Bespreek je project",
+ dict(id="realisatie", name="Realisatie", color="#07BCD4", fg="#111111", sub="Als er plannen liggen, maar de uitvoering stokt", ask="Bespreek je project",
   intro="Ik help plannen omzetten in blijvende resultaten: als brug tussen visie en de dagelijkse praktijk, met mensen als middelpunt van de verandering.",
   recog=["Er liggen ambitieuze plannen, maar de uitvoering stokt.","Verandering loopt vertraging op en niemand trekt de kar.","Een nieuw systeem moet landen bij alle betrokkenen."],
   steps=[("Rol kiezen","Projectleider, implementatiepartner of interim-/verandermanager. Langdurig, per project of tijdelijk."),("Implementeren","Systemen en technologie invoeren en klantprocessen verbeteren, met Lean als gereedschap."),("Meenemen","Medewerkers en klanten blijven in beeld, zodat cultuur en gedrag meebewegen."),("Borgen","Een heldere overdracht, zodat het resultaat blijft staan als ik weer weg ben.")],
@@ -66,14 +66,15 @@ def diensten():
     out = [f'''<section style="max-width: 1200px; margin: 0 auto; padding: 88px 32px 56px">
 <h1 style="margin: 0 0 24px; line-height: 1.0; font-weight: 500; letter-spacing: -0.03em; max-width: 900px">Van richting bepalen tot het werk afmaken.</h1>
 <p style="margin: 0 0 40px; font-size: 20px; color: #3D4247; max-width: 640px">Een plan zonder uitvoering blijft papier. Uitvoering zonder plan is rennen zonder richting. Daarom help ik met allebei: los inzetbaar of als één traject, altijd met het team erbij.</p>
-<nav aria-label="Van plan tot resultaat" class="route">
+<h2 class="kicker" id="kies" style="margin-bottom: 24px">Waar herken je jezelf in?</h2>
+<nav aria-labelledby="kies" class="route">
 {route_svg}
 {nodes}
 </nav>
 </section>''']
     for s in SERVICES:
         c = s["color"]
-        recog = "\n".join(f'<div><i aria-hidden="true" style="background: {c}"></i><span>{t}</span></div>' for t in s["recog"])
+        recog = "\n".join(f'<li><i aria-hidden="true" style="background: {c}"></i><span>{t}</span></li>' for t in s["recog"])
         steps = []
         for i, (t, d) in enumerate(s["steps"], 1):
             line = f'<i aria-hidden="true" style="background: {c}"></i>' if i < 4 else ""
@@ -82,19 +83,21 @@ def diensten():
         out.append(f'''<section id="{s["id"]}" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 24px">
 <article class="svc">
 <div class="svc-head">
+<div class="svc-intro">
 <div class="svc-title"><div class="icon-tile"><svg aria-hidden="true" width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="{c}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">{ICONS[s["id"]]}</svg></div><h2>{s["name"]}</h2></div>
 <p>{s["intro"]}</p>
 </div>
-<div><h3 class="kicker">Herken je dit?</h3><div class="recog">
+<div class="recog"><h3 class="kicker">Herken je dit?</h3><ul>
 {recog}
-</div></div>
+</ul></div>
+</div>
 <div><h3 class="kicker">Zo pakken we het aan</h3><ol class="steps">
 {chr(10).join(steps)}
 </ol></div>
-<div class="results"><h3 class="kicker" style="margin: 0">Dit levert het op</h3><ul>
+<div class="results"><div><h3 class="kicker">Dit levert het op</h3><ul>
 {res}
 </ul></div>
-<p class="svc-contact"><a href="/contact/">{s["ask"]}</a></p>
+<a href="/contact/" class="btn btn-secondary">{s["ask"]}</a></div>
 </article>
 </section>''')
     out.append('<div style="height: 52px"></div>')
@@ -116,6 +119,7 @@ CSS = re.sub(r"\s*\n\s*", "", re.sub(r"/\*.*?\*/", "", open(os.path.join(OUT, "a
 def shell(path, title, desc, body, robots):
     current = ' aria-current="page"'
     nav = "\n".join(f'<a href="{h}"{current if h == path else ""}>{n}</a>' for h, n in NAV)
+    foot_nav = "\n".join(f'<a href="{h}"{current if h == path else ""}>{n}</a>' for h, n in NAV[1:])
     url = DOMAIN + path
     ld = ""
     if path == "/":
@@ -167,6 +171,9 @@ def shell(path, title, desc, body, robots):
 <footer class="site-footer">
 <div class="in">
 <img class="logo" src="/assets/img/logo-tagline.svg" width="411" height="110" alt="Pulse &amp; Pixel – innovatie en optimalisatie met een hartslag">
+<nav class="col" aria-label="Menu onderaan">
+{foot_nav}
+</nav>
 <div class="col">
 {FOOTER_CONTACT}</div>
 <div class="col muted">

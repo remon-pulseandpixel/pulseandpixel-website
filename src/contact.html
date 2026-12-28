@@ -34,7 +34,7 @@
 <div><h2 style="margin: 0; font-size: 21px; font-weight: 500">Stuur me een bericht</h2><p style="margin: 0; color: #4A5056">Ik lees alles zelf en reageer zo snel mogelijk.</p></div>
 </div>
 <div class="row">
-<label>Voornaam *<input type="text" name="voornaam" required autocomplete="given-name"></label>
+<div><label>Voornaam *<input type="text" name="voornaam" required autocomplete="given-name"></label></div>
 <label>Achternaam<input type="text" name="achternaam" autocomplete="family-name"></label>
 </div>
 <label>E-mail *<input type="email" name="email" required autocomplete="email"></label>
@@ -43,8 +43,9 @@
 <label>Telefoon<input type="tel" name="telefoon" autocomplete="tel"></label>
 </div>
 <label>Waar kan ik je mee helpen? *<textarea name="bericht" rows="6" required></textarea></label>
-<label class="check"><input type="checkbox" name="privacy" value="akkoord" required><span>Ik ga akkoord met de verwerking van mijn gegevens volgens de <a href="/privacy/">privacyverklaring</a>.</span></label>
+<label class="check"><input type="checkbox" name="privacy" value="akkoord" required><span>Ik ga akkoord met de verwerking van mijn gegevens volgens de <a href="/privacy/">privacyverklaring</a>. *</span></label>
 <p class="form-note">Velden met een * zijn verplicht.</p>
 <button type="submit" class="btn btn-primary">Verstuur bericht</button>
 </form>
 </section>
+<script src="/assets/js/contact.js"></script>
