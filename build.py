@@ -191,10 +191,10 @@ BEDANKT = '''<section style="max-width: 1200px; margin: 0 auto; padding: 104px 3
 <div class="cta">
 <div class="avatar"><img src="/assets/img/remon-avatar.webp" srcset="/assets/img/remon-avatar-120.webp 120w, /assets/img/remon-avatar.webp 240w" sizes="104px" width="240" height="238" alt=""></div>
 <h1 style="margin: 8px 0 0; line-height: 1.05; font-weight: 500; letter-spacing: -0.03em">Bedankt voor je bericht!</h1>
-<p>Ik lees het zelf en neem contact met je op om een moment te kiezen. Haast? Bel me gerust.</p>
+<p>Ik lees het zelf en neem contact met je op om een moment te kiezen. Haast? Bel me gerust op <a href="tel:+31615955884" style="white-space: nowrap">06 15 955 884</a>.</p>
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 8px">
 <a href="/" class="btn btn-primary">Terug naar home</a>
-<a href="tel:+31615955884" class="btn btn-secondary">Bel 06 15 955 884</a>
+<a href="/over-remon/" class="btn btn-secondary">Meer over mij</a>
 </div>
 </div>
 </section>'''
