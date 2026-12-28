@@ -43,6 +43,7 @@ h1{font-size:72px}
 .hero-call{margin:20px 0 0;color:#3D4247}.hero-call a{font-weight:500;white-space:nowrap}
 .strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;padding:40px 0 0}
 .testimonials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .service-card{background:#F7F8F9;border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:14px;text-decoration:none;color:#111;transition:transform .2s,box-shadow .2s}
 .service-card:hover{color:#111;transform:translateY(-3px);box-shadow:0 10px 30px rgba(17,17,17,.06)}
 .service-card .sq{width:14px;height:14px}.service-card strong{font-size:24px;font-weight:500}
@@ -194,11 +195,20 @@ h1{font-size:72px}
   .h2,.svc-title h2{font-size:40px}
   .cta h2{font-size:44px}
   .quote{font-size:32px}
-  .grid3,.svc-head{grid-template-columns:minmax(0,1fr)}
+  .services{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid3{grid-template-columns:minmax(0,1fr)}
   .route{grid-template-columns:repeat(4,minmax(0,1fr))}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li > div i{display:none}
   .strip,.testimonials{gap:28px}
   .strip p[style]{font-size:18px!important}.testimonial blockquote{font-size:18px}
+}
+@media (min-width:761px) and (max-width:1000px){
+  .site-footer .logo{height:72px}
+  h1{font-size:50px!important}
+  .hero{display:grid!important;grid-template-columns:minmax(0,8fr) minmax(0,5fr);gap:40px!important}.hero-over{align-items:start!important}
+  .hero .pixels{right:6%;grid-template-columns:repeat(3,16px);gap:5px}.hero .pixels span{width:16px;height:16px}
+  .svc{padding:36px}.svc-head{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 32px;align-items:start}
+  .svc-intro > p{font-size:18px}.svc-title h2{font-size:34px}.svc-title{gap:18px}.icon-tile{width:76px;height:76px;border-radius:22px}.icon-tile svg{width:44px;height:44px}
 }
 @media (max-width:760px){
   body{font-size:16px}
@@ -235,6 +245,7 @@ h1{font-size:72px}
   .route svg{display:none}
   .route{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
   .recog{padding:20px}
+  .svc-head,.services{grid-template-columns:minmax(0,1fr)}.services{gap:12px}
   .steps{grid-template-columns:minmax(0,1fr);gap:18px}
   .steps li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:2px 14px}
   .steps li > div{grid-row:1/3;align-items:flex-start}
@@ -251,4 +262,13 @@ h1{font-size:72px}
   p[style*="font-size: 20px"],.svc-intro > p,.cta p{font-size:18px!important}
   .pixels{right:4%}
   .legal td,.legal th{padding:10px 6px;font-size:15px}
+}
+
+/* weinig hoogte, bijvoorbeeld een liggende telefoon of sterk vergroot: de koptekst scrollt mee */
+@media (max-height:500px){.site-header{position:static}html{scroll-padding-top:16px}}
+
+@media print{
+  .site-header{position:static}.nav,.nav-cta,.btn,.form,.pixels,.site-footer nav,.skip{display:none!important}
+  .svc,.card,.cta,.testimonial,.exp li{break-inside:avoid}.quote-block{background:none;color:#111;border:1px solid #111}.quote-block p{color:#111!important}
+  [hidden].steps{display:grid!important}
 }

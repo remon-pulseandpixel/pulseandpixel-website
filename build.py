@@ -87,14 +87,14 @@ def diensten():
 <div class="svc-title"><div class="icon-tile"><svg aria-hidden="true" width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="{c}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">{ICONS[s["id"]]}</svg></div><h2>{s["name"]}</h2></div>
 <p>{s["intro"]}</p>
 </div>
-<div class="recog"><h3 class="kicker">Herken je dit?</h3><ul>
+<div class="recog"><h3 class="kicker">Herken je dit?</h3><ul role="list">
 {recog}
 </ul></div>
 </div>
-<div><h3 class="kicker">Zo pakken we het aan</h3><ol class="steps">
+<div><h3 class="kicker">Zo pakken we het aan</h3><ol class="steps" role="list">
 {chr(10).join(steps)}
 </ol></div>
-<div class="results"><div><h3 class="kicker">Dit levert het op</h3><ul>
+<div class="results"><div><h3 class="kicker">Dit levert het op</h3><ul role="list">
 {res}
 </ul></div>
 <a href="/contact/" class="btn btn-secondary">{s["ask"]}</a></div>
