@@ -119,7 +119,7 @@ def shell(path, title, desc, body, robots):
     url = DOMAIN + path
     ld = ""
     if path == "/":
-        ld = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Pulse & Pixel","url":"https://pulseandpixel.nl/","logo":"https://pulseandpixel.nl/assets/img/logo-tagline.svg","image":"https://pulseandpixel.nl/assets/img/og-image.jpg","description":"Innovatie en optimalisatie met een hartslag: strategie, coaching, facilitatie en realisatie.","telephone":"+31615955884","address":{"@type":"PostalAddress","addressLocality":"Rotterdam","addressCountry":"NL"}}</script>'
+        ld = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Pulse & Pixel","url":"https://pulseandpixel.nl/","logo":"https://pulseandpixel.nl/assets/img/logo-tagline.svg","image":"https://pulseandpixel.nl/assets/img/og-image.jpg","founder":{"@type":"Person","name":"Rémon","jobTitle":"Oprichter","url":"https://pulseandpixel.nl/over-remon/","sameAs":["https://www.linkedin.com/in/rdk94/"]},"description":"Innovatie en optimalisatie met een hartslag: strategie, coaching, facilitatie en realisatie.","telephone":"+31615955884","address":{"@type":"PostalAddress","addressLocality":"Rotterdam","addressCountry":"NL"}}</script>'
     return f'''<!doctype html>
 <html lang="nl">
 <head>
@@ -145,6 +145,7 @@ def shell(path, title, desc, body, robots):
 <meta property="og:image" content="{DOMAIN}/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pulse &amp; Pixel, innovatie en optimalisatie met een hartslag">
 <meta name="twitter:card" content="summary_large_image">
 {ld}
 {ANALYTICS}

@@ -5,7 +5,7 @@
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:#fff;font-family:Outfit,system-ui,sans-serif;color:#111;font-weight:400;line-height:1.6;font-size:17px}
 img{max-width:100%}
-p{text-wrap:pretty}
+p{text-wrap:pretty}h1,h2,.quote{text-wrap:balance}
 a{color:#B0012A}a:hover{color:#7d001d}
 :focus-visible{outline:3px solid #00788A;outline-offset:3px}.quote-block :focus-visible{outline-color:#07BCD4}
 .skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;z-index:10;background:#fff;padding:8px 14px;border-radius:8px}
@@ -201,7 +201,9 @@ h1{font-size:72px}
   .strip,.testimonials,.contact-grid{grid-template-columns:minmax(0,1fr)}
   .testimonials{gap:40px}
   .contact-grid{grid-template-rows:none;gap:40px}.contact-grid .form{grid-column:auto;grid-row:auto}.after{order:1}
-  section[style],section > div[style*="padding: 104px 32px"]{padding-left:20px!important;padding-right:20px!important}
+  section[style],section > div[style*="padding: 104px 32px"],.sec{padding-left:20px!important;padding-right:20px!important}
+  main > section[style*="104px"]:not(:last-child),.sec,section > div[style*="padding: 104px 32px"]{padding-bottom:72px!important}
+  main > section[style*="padding: 104px"],section > div[style*="padding: 104px 32px"]{padding-top:72px!important}
   .contact-list{gap:8px}.contact-list a{padding:6px 0}
   h1{font-size:42px!important}
   .h2,.svc-title h2{font-size:34px}
