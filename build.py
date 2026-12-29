@@ -56,10 +56,10 @@ SERVICES = [
   steps=[("Voorbereiden","We bepalen samen het doel, de deelnemers en de vorm: training, workshop, strategiesessie of heidag."),("Faciliteren","Een heldere structuur waarin iedereen aan het woord komt, ook de stillere stemmen."),("Verdiepen","Trainingen over leiderschap bij innovatie, verandering begeleiden, klantgerichtheid en gezond omgaan met nieuwe technologie."),("Vastleggen","Elke sessie eindigt met concrete afspraken en een duidelijke vervolgstap.")],
   results=["Een gedeelde taal over innovatie","Draagvlak in plaats van weerstand","Afspraken waar het team achter staat"]),
  dict(id="realisatie", name="Realisatie", color="#07BCD4", fg="#111111", sub="Als er plannen liggen, maar de uitvoering stokt", ask="Bespreek je project",
-  intro="Ik zet plannen om in resultaten die blijven. Daarvoor verbind ik de visie met de dagelijkse praktijk, met oog voor de mensen die het moeten doen.",
+  intro="Ik help plannen omzetten in resultaten die blijven. Daarvoor verbind ik de visie met de dagelijkse praktijk, met oog voor de mensen die het moeten doen.",
   recog=["Er liggen ambitieuze plannen, maar de uitvoering stokt.","Verandering loopt vertraging op en niemand trekt de kar.","Een nieuw systeem moet landen bij alle betrokkenen."],
   steps=[("Rol kiezen","We spreken af wat er nodig is: een projectleider, implementatiepartner, interim-manager of verandermanager. Voor één project, tijdelijk of langdurig."),("Implementeren","Ik voer systemen en technologie in en verbeter klantprocessen, met Lean als gereedschap."),("Meenemen","Medewerkers en klanten blijven in beeld, zodat cultuur en gedrag meebewegen."),("Borgen","Ik zorg voor een heldere overdracht, zodat het resultaat blijft staan als ik weer weg ben.")],
-  results=["Plannen die echt worden uitgevoerd","Verandering die landt bij mensen","Een heldere overdracht aan je team"]),
+  results=["Plannen die echt worden uitgevoerd","Verandering die landt bij mensen","Een resultaat dat blijft staan"]),
 ]
 CHECK = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="{c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5l3.5 3.5 7.5-8"></path></svg>'
 
