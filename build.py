@@ -100,7 +100,7 @@ def diensten():
 <div class="results"><div><h3 class="kicker">Dit levert het op</h3><ul role="list">
 {res}
 </ul></div>
-<a href="/contact/" class="btn btn-secondary">{s["ask"]}</a></div>
+<a href="/contact/?over={s["id"]}#bericht" class="btn btn-secondary">{s["ask"]}</a></div>
 </article>
 </section>''')
     out.append('''<section class="wrap pt-m pb-l">

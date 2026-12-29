@@ -11,6 +11,11 @@
   var velden = [].filter.call(form.elements, function (veld) { return teksten[veld.name]; });
   form.noValidate = true;
 
+  // Kom je van een dienst (/contact/?over=coaching), dan staat er alvast een eerste zin. Je kunt hem gewoon aanpassen.
+  var dienst = (location.search.match(/[?&]over=(strategie|coaching|facilitatie|realisatie)(&|$)/) || [])[1];
+  var bericht = form.elements.bericht;
+  if (dienst && !bericht.value) bericht.value = 'Ik heb een vraag over ' + dienst + '. ';
+
   function controleer(veld) {
     var id = 'fout-' + veld.name;
     var melding = document.getElementById(id);
@@ -40,8 +45,14 @@
       if (veld.hasAttribute('aria-invalid')) controleer(veld);
     });
   });
+  var knop = form.querySelector('button');
+  var knoptekst = knop.textContent;
   form.addEventListener('submit', function (e) {
     var fout = velden.filter(function (veld) { return !controleer(veld); });
-    if (fout.length) { e.preventDefault(); fout[0].focus(); }
+    if (fout.length) { e.preventDefault(); fout[0].focus(); return; }
+    knop.disabled = true;
+    knop.textContent = 'Bezig met versturen…';
   });
+  // Terug via de knop van de browser: het formulier is weer te gebruiken.
+  window.addEventListener('pageshow', function () { knop.disabled = false; knop.textContent = knoptekst; });
 })();

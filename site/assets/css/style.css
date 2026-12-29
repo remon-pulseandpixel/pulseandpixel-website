@@ -182,7 +182,7 @@ h1{margin:0 0 24px;font-size:72px;line-height:1;font-weight:500;letter-spacing:-
 .form .row .fout{margin-top:8px}
 .form [aria-invalid=true]:not([type=checkbox]){border-color:#B0012A;box-shadow:0 0 0 1px #B0012A}
 .form-note{margin:0;font-size:15px;color:#4A5056}
-.form button{align-self:flex-start}
+.form button{align-self:flex-start}.form button:disabled{opacity:.7;cursor:default}
 .hidden,[hidden]{display:none!important}
 
 /* legal */
