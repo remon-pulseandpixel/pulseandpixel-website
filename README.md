@@ -9,7 +9,8 @@ Bron van de website van Pulse & Pixel. Statische site, gebouwd met `build.py` en
 - `site/assets/`: opmaak (`css/style.css`), foto's, lettertypen en kleine scripts (`js/`)
   - `blokken.js`: de vallende blokken op Home (met `matter.min.js`, de rekenmachine voor het vallen)
   - `diensten.js`: de kaarten op Diensten die opengaan
-  - `knoop.js`: de knoop op Contact die loskomt als je het formulier invult
+  - `herken.js`: onthoudt wat iemand aanklikt en zet het klaar in het contactformulier (veld `herkend`)
+  - `knoop.js`: de knoop op Contact die loskomt met de muis, met een vinger of door het formulier in te vullen
   - `pixels.js`: de pixels op Diensten en de overgangen tussen de pagina's
 - `site/_redirects` en `site/_headers`: doorverwijzingen en beveiliging
 - `netlify.toml`: vertelt Netlify hoe de site gebouwd wordt

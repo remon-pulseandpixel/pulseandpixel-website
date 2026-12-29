@@ -1,5 +1,6 @@
 // Pixels die een vorm aannemen, op de muis reageren en meereizen van pagina naar pagina.
 // Gebruik: PP.toon(vorm, element) laat de pixels naar die vorm vliegen, PP.weg() laat ze verdwijnen.
+// Het doek ligt op de pagina zelf en niet vast op het scherm. Zo scrolt het met de inhoud mee, zonder haperen.
 // Zonder WebGL gebeurt er niets en blijft de gewone inhoud staan. Bij 'minder beweging' staan de vormen stil.
 (function () {
   var minder = matchMedia('(prefers-reduced-motion: reduce)');
@@ -12,7 +13,7 @@
   var van = null;
   try { van = JSON.parse(sessionStorage.getItem('pp-van')); sessionStorage.removeItem('pp-van'); } catch (e) { /* geen opslag */ }
   if (!van || Date.now() - van.tijd > 6000 || stil()) van = null;
-  var PP = window.PP = { van: van, stil: stil, blokken: null, toon: function () {}, weg: function () {}, plek: plek, reis: reis };
+  var PP = window.PP = { van: van, stil: stil, blokken: null, toon: function () {}, weg: function () {}, onthoud: function () {}, plek: plek, reis: reis };
 
   // Plek van een blok op het scherm, ook als het gedraaid is.
   function plek(el, hoek) {
@@ -39,6 +40,7 @@
   var gl = doek.getContext('webgl', { alpha: true, antialias: false });
   if (!gl) return;
   doek.id = 'pixels';
+  doek.hidden = true;
   doek.setAttribute('aria-hidden', 'true');
   document.body.appendChild(doek);
   document.documentElement.classList.add('pixels-aan');
@@ -52,7 +54,7 @@
   function merk(t) { t = klem(t); return t < .35 ? mix(ROOD, PAARS, t / .35) : t < .68 ? mix(PAARS, STAAL, (t - .35) / .33) : mix(STAAL, CYAAN, (t - .68) / .32); }
   function schuin(x, y) { return merk((x + y + 1.5) / 3); }
 
-  var N = innerWidth < 700 ? 6500 : 9500;
+  var KLEIN = innerWidth < 700, N = KLEIN ? 5000 : 9500;
   // f(i) geeft x, y, z, grootte en kleur; -1 tot 1 past in het vak
   function vorm(f) {
     var p = new Float32Array(N * 4), k = new Float32Array(N * 3);
@@ -112,12 +114,8 @@
         var u = rnd(); return [.51 + u * .44, .95 - rnd() * .3, Math.sin(u * 7) * .05, .024, ROOD];
       });
     },
-    // losse blokjes rond de knoop op Contact
-    strooi: function () { return vorm(function () { var a = rnd() * TAU, r = Math.pow(rnd(), .6); return [Math.cos(a) * r * 1.6, Math.sin(a) * r * .85, (rnd() - .5) * .6, rnd() < .04 ? .02 + Math.pow(rnd(), 3) * .07 : 0, merk(rnd())]; }); },
-    hoi: function () {
-      var u = lees(76, 44, function (x) { x.font = '500 44px Outfit, sans-serif'; x.textAlign = 'center'; x.fillText('hoi', 38, 38); });
-      return vorm(function (i) { var q = u[i % u.length]; return [q[0], q[1], 0, i >= u.length ? 0 : 2.1 / 44, merk(.5 + q[0] * .32)]; });
-    },
+    // de lijn van de knoop op Contact: punten [x, y, kleur 0-1] in schermpunten vanaf de hoek van het vak
+    lijn: function (el, punten) { return vorm(function () { var q = punten[rnd() * punten.length | 0]; return [q[0] + (rnd() - .5) * 3, -q[1] + (rnd() - .5) * 3, 0, 4, merk(q[2])]; }); },
     foto: function (el) {
       var h = 88, b = Math.round(h * el.naturalWidth / el.naturalHeight), u = lees(b, h, function (x) { x.drawImage(el, 0, 0, b, h); });
       return vorm(function (i) { var q = u[i % u.length]; return [q[0], q[1], 0, i >= u.length ? 0 : 2.2 / h, q[2]]; });
@@ -135,7 +133,7 @@
     }
   };
   // [draaien, zweven] per vorm
-  var AARD = { strooi: [0, 1], hoi: [0, 0], foto: [0, 0], weg: [0, 1], blokken: [0, 0] };
+  var AARD = { lijn: [0, 0], foto: [0, 0], weg: [0, 1], blokken: [0, 0] };
 
   /* ---------- tekenen ---------- */
   function shader(soort, bron) { var s = gl.createShader(soort); gl.shaderSource(s, bron); gl.compileShader(s); return s; }
@@ -156,73 +154,111 @@
   function koppel(b, n, g) { var a = gl.getAttribLocation(prog, n); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, g, gl.FLOAT, false, 0, 0); }
   koppel(buffer(Float32Array.from({ length: N }, rnd)), 'r', 1);
   var klaar = {};
-  function haal(naam, iets) {
-    if (naam === 'blokken' || !klaar[naam]) { var v = maak[naam](iets); klaar[naam] = { p: buffer(v.p), k: buffer(v.k) }; }
+  function haal(naam, el, iets) {
+    if (naam === 'blokken' || naam === 'lijn' || !klaar[naam]) { var v = naam === 'lijn' ? maak.lijn(el, iets) : maak[naam](iets || el); klaar[naam] = { p: buffer(v.p), k: buffer(v.k) }; }
     return klaar[naam];
   }
 
-  var B, H, D;
-  function maat() {
-    D = Math.min(devicePixelRatio || 1, 2); B = doek.clientWidth; H = doek.clientHeight;
-    doek.width = B * D; doek.height = H * D; gl.viewport(0, 0, doek.width, doek.height);
+  /* ---------- het doek ---------- */
+  // Alle plekken hieronder zijn gemeten vanaf de bovenkant van de pagina.
+  // Tijdens een vlucht is het doek zo groot als het scherm, daarna alleen zo groot als de vorm zelf.
+  var X = 0, Y = 0, B = 0, H = 0, D = Math.min(devicePixelRatio || 1, KLEIN ? 1.5 : 2);
+  function leg(x, y, b, h) {
+    X = Math.round(x); Y = Math.round(y); b = Math.round(b); h = Math.round(h);
+    doek.style.transform = 'translate(' + X + 'px,' + Y + 'px)';
+    if (b !== B || h !== H) {
+      B = b; H = h; doek.style.width = B + 'px'; doek.style.height = H + 'px';
+      doek.width = B * D; doek.height = H * D; gl.viewport(0, 0, doek.width, doek.height);
+    }
+    doek.hidden = false;
   }
-  var muis = { x: 0, y: 0, aan: 0, zacht: 0 };
-  addEventListener('pointermove', function (e) { muis.x = e.clientX; muis.y = e.clientY; muis.aan = e.pointerType === 'mouse' ? 1 : 0; wek(); });
+  function legOver() { leg(0, scrollY, document.documentElement.clientWidth, innerHeight); }
+  function legStrak() {
+    var v = nu.vak(), m = KLEIN ? 24 : 110, b = document.documentElement.clientWidth, x = Math.max(0, v[0] - v[2] * 1.25 - m), y = Math.max(0, v[1] - v[2] * 1.15 - m);
+    leg(x, y, Math.min(b, v[0] + v[2] * 1.25 + m) - x, v[1] + v[2] * 1.15 + m - y);
+  }
+  var muis = { x: -999, y: -999, aan: 0, zacht: 0 };
+  addEventListener('pointermove', function (e) { muis.x = e.clientX; muis.y = e.clientY; muis.aan = e.pointerType === 'mouse' ? 1 : 0; });
   document.documentElement.addEventListener('pointerleave', function () { muis.aan = 0; });
 
-  // een stand: vorm, buffers en het vak waarin hij staat
-  function vakVan(naam, el) {
-    if (!el) return [B / 2, H / 2, H / 2];
-    var r = el.getBoundingClientRect(), k = naam === 'foto' ? r.height : Math.min(r.width, r.height) * (naam === 'strooi' || naam === 'hoi' ? .9 : .92);
-    return [r.left + r.width / 2, r.top + r.height / 2, k / 2];
+  function meet(naam, el) {
+    if (!el) return [document.documentElement.clientWidth / 2, scrollY + innerHeight / 2, innerHeight / 2];
+    var r = el.getBoundingClientRect();
+    if (naam === 'lijn') return [r.left, r.top + scrollY, 1];
+    return [r.left + r.width / 2, r.top + scrollY + r.height / 2, (naam === 'foto' ? r.height : Math.min(r.width, r.height) * .92) / 2];
   }
-  function stand(naam, el, iets, vast) { return { naam: naam, el: el, b: haal(naam, iets || el), vast: vast, vak: function () {
-    if (this.vast) return this.vast;
-    // is het vak intussen verborgen, dan telt de laatste plek
-    if (!el || el.offsetWidth || !this.laatst) this.laatst = vakVan(naam, el);
-    return this.laatst;
-  } }; }
-  var oud = null, nu = null, begin = 0, DUUR = 1300, loopt = false, vorige = 0;
+  // een stand: vorm, buffers en het vak waarin hij staat. Het vak wordt onthouden en alleen opnieuw gemeten als de pagina verandert.
+  function stand(naam, el, iets, vast) {
+    return { naam: naam, el: el, b: haal(naam, el, iets), v: vast || meet(naam, el), vak: function () { return this.v; }, opnieuw: function () { if (!vast && el && el.offsetWidth) this.v = meet(naam, el); } };
+  }
+  var oud = null, nu = null, begin = 0, DUUR = 1300, vliegt = false, loopt = false, inBeeld = true, vorige = 0, beurt = 0, onthouden = null, daarna = null;
+  if (window.IntersectionObserver) new IntersectionObserver(function (e) { inBeeld = e[e.length - 1].isIntersecting; wek(); }).observe(doek);
 
+  function stop() { nu = null; doek.hidden = true; }
   function teken(ts) {
     loopt = false;
     if (!nu) return;
-    var dt = Math.min(.05, (ts - vorige) / 1000), rust = stil(); vorige = ts;
+    var rust = stil(), dt = Math.min(.05, (ts - vorige) / 1000);
+    if (!vliegt && KLEIN && ++beurt % 2) { wek(); return; } // op de telefoon rustig bewegen op halve snelheid
+    vorige = ts;
     muis.zacht += ((rust ? 0 : muis.aan) - muis.zacht) * Math.min(1, dt * 8);
-    var t = rust ? 1 : klem((ts - begin) / DUUR), a = oud || nu, va = a.vak(), vb = nu.vak(), foto = 0;
+    var t = rust ? 1 : klem((ts - begin) / DUUR), foto = 0;
     if (nu.naam === 'foto') { foto = rust ? 1 : klem((ts - begin - DUUR * .95) / 700); nu.el.style.opacity = foto; }
-    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    var zichtbaar = vb[1] + vb[2] > -80 && vb[1] - vb[2] < H + 80;
-    if (t < 1 || (zichtbaar && nu.naam !== 'weg' && foto < 1)) {
-      koppel(a.b.p, 'pa', 4); koppel(a.b.k, 'ka', 3); koppel(nu.b.p, 'pb', 4); koppel(nu.b.k, 'kb', 3);
-      var fa = AARD[a.naam] || [1, 0], fb = AARD[nu.naam] || [1, 0];
-      gl.uniform3fv(U.sa, va); gl.uniform3fv(U.sb, vb); gl.uniform3f(U.fa, fa[0], fa[1], 1); gl.uniform3f(U.fb, fb[0], fb[1], 1 - klem((foto - .35) / .65));
-      gl.uniform2f(U.scherm, B, H); gl.uniform2f(U.muis, muis.x, muis.y); gl.uniform1f(U.t, zacht(t)); gl.uniform1f(U.tijd, rust ? 0 : ts / 1000); gl.uniform1f(U.dpr, D); gl.uniform1f(U.muisAan, muis.zacht);
-      gl.drawArrays(gl.POINTS, 0, N);
-      if (!rust) wek();
+    if (t >= 1 && vliegt) {
+      vliegt = false;
+      if (daarna) { daarna(); daarna = null; }
+      if (nu.naam === 'weg') { stop(); return; }
+      legStrak();
     }
+    if (foto >= 1 || (nu.naam === 'lijn' && ts - begin > DUUR + 350)) { stop(); return; }
+    var a = oud || nu, va = a.vak(), vb = nu.vak(), fa = AARD[a.naam] || [1, 0], fb = AARD[nu.naam] || [1, 0];
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    koppel(a.b.p, 'pa', 4); koppel(a.b.k, 'ka', 3); koppel(nu.b.p, 'pb', 4); koppel(nu.b.k, 'kb', 3);
+    gl.uniform3f(U.sa, va[0] - X, va[1] - Y, va[2]); gl.uniform3f(U.sb, vb[0] - X, vb[1] - Y, vb[2]);
+    gl.uniform3f(U.fa, fa[0], fa[1], 1); gl.uniform3f(U.fb, fb[0], fb[1], 1 - klem((foto - .35) / .65) * (nu.naam === 'foto' ? 1 : 0));
+    gl.uniform2f(U.scherm, B, H); gl.uniform2f(U.muis, muis.x - X, muis.y + scrollY - Y); gl.uniform1f(U.t, zacht(t)); gl.uniform1f(U.tijd, rust ? 0 : ts / 1000); gl.uniform1f(U.dpr, D); gl.uniform1f(U.muisAan, muis.zacht);
+    gl.drawArrays(gl.POINTS, 0, N);
+    if (!rust) wek();
   }
-  function wek() { if (!loopt && nu) { loopt = true; requestAnimationFrame(teken); } }
-  addEventListener('scroll', wek, { passive: true });
-  addEventListener('resize', function () { maat(); wek(); });
-  addEventListener('pageshow', function () { wek(); });
+  function wek() { if (!loopt && nu && (inBeeld || vliegt)) { loopt = true; requestAnimationFrame(teken); } }
+  function hermeet() { if (nu && nu.naam !== 'weg') { nu.opnieuw(); if (!vliegt) legStrak(); wek(); } }
+  // Alleen opnieuw meten als de breedte of de inhoud verandert, niet als de adresbalk van de telefoon in- of uitschuift.
+  if (window.ResizeObserver) new ResizeObserver(hermeet).observe(document.body); else addEventListener('resize', hermeet);
+  addEventListener('pageshow', wek);
 
-  function naar(naam, el, vanBlokken) {
+  function naar(naam, el, iets, vanBlokken) {
     if (nu && nu.naam === naam && nu.el === el) return;
-    var start = vanBlokken ? stand('blokken', null, vanBlokken, [0, 0, 1])
-      : nu ? stand(nu.naam, nu.el, null, nu.vak())
-      : van && van.vorm && maak[van.vorm] && van.vorm !== 'foto' ? stand(van.vorm, null, null, van.vak)
-      : van && van.blokken ? stand('blokken', null, van.blokken, [0, 0, 1])
-      : stand('weg', null);
-    oud = start; nu = stand(naam, el); begin = performance.now(); wek();
+    function vanaf(v) { return [v[0], v[1] + scrollY, v[2]]; }
+    var hier = [0, scrollY, 1], start;
+    if (vanBlokken) start = stand('blokken', null, vanBlokken, hier);
+    else if (nu) start = stand(nu.naam, nu.el, null, onthouden ? vanaf(onthouden) : nu.vak());
+    else if (van && van.vorm && maak[van.vorm]) start = stand(van.vorm, van.beeld, null, vanaf(van.vak));
+    else if (van && van.blokken) start = stand('blokken', null, van.blokken, hier);
+    else start = stand('weg', null);
+    van = onthouden = null;
+    oud = start; nu = stand(naam, el, iets); begin = performance.now(); vliegt = !stil();
+    if (vliegt) legOver(); else legStrak();
+    wek();
   }
-  maat();
-  PP.toon = function (naam, el, vanBlokken) {
-    if (naam === 'hoi' && document.fonts) document.fonts.load('500 40px Outfit').then(function () { naar(naam, el, vanBlokken); });
-    else naar(naam, el, vanBlokken);
+  // Kom je van Over Rémon, dan valt eerst de foto uit elkaar. Die moet dus even geladen zijn (hij zit al in het geheugen van de browser).
+  function metFoto(f) {
+    if (!van || van.vorm !== 'foto') { f(); return; }
+    var b = new Image(); b.src = '/assets/img/remon-portret-360.webp';
+    b.onload = function () { if (van) van.beeld = b; f(); };
+    b.onerror = function () { van = null; f(); };
+  }
+  PP.toon = function (naam, el, vanBlokken) { metFoto(function () { naar(naam, el, null, vanBlokken); }); };
+  PP.weg = function () { if (nu || (van && van.vorm)) metFoto(function () { if (!stil() && (nu || van)) naar('weg', null); else stop(); }); };
+  // De pixels worden samen een lijn. Geeft false als er geen pixels zijn om mee te beginnen.
+  PP.lijn = function (el, punten, klaar) {
+    if (!van || !(van.vorm || van.blokken)) return false;
+    metFoto(function () { daarna = klaar; if (van) naar('lijn', el, punten); else { daarna = null; klaar(); } });
+    return true;
   };
-  PP.weg = function () { if (nu || (van && van.vorm && van.vorm !== 'foto')) naar('weg', null); };
-  PP.stand = function () { return nu && nu.naam !== 'weg' ? { vorm: nu.naam, vak: nu.vak() } : null; };
+  function opScherm() { var v = nu.vak(); return [v[0], v[1] - scrollY, v[2]]; }
+  PP.stand = function () { return nu && (nu.naam in KLEUR) ? { vorm: nu.naam, vak: opScherm() } : null; };
+  // roep dit aan vlak voordat de inhoud van de pagina wisselt
+  PP.onthoud = function () { onthouden = PP.stand() ? opScherm() : null; };
 
   // Over Rémon: kom je van een andere pagina, dan bouwen de pixels je foto op. Anders staat de foto er gewoon.
   var fotoEl = document.querySelector('.photo-portrait');
@@ -231,7 +267,6 @@
       fotoEl.style.opacity = 0;
       (fotoEl.decode ? fotoEl.decode() : Promise.resolve()).then(function () { naar('foto', fotoEl); }).catch(function () { fotoEl.style.opacity = 1; });
     }
-    PP.stand = function () { return null; };
-    PP.blokken = function () { var r = plek(fotoEl); return [['strategie', 0], ['coaching', 1], ['facilitatie', 2], ['realisatie', 3]].map(function (q) { return { id: q[0], x: r.x - r.w * .375 + q[1] * r.w / 4, y: r.y, w: r.w / 4, h: r.h, a: 0 }; }); };
+    PP.stand = function () { var r = fotoEl.getBoundingClientRect(); return r.bottom > 0 ? { vorm: 'foto', vak: [r.left + r.width / 2, r.top + r.height / 2, r.height / 2] } : null; };
   }
 })();

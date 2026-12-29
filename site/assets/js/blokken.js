@@ -1,14 +1,34 @@
 // Home: vier blokken vallen door elkaar. Klik op wat je herkent, of breng orde.
+// 'Weerstand' stuiptrekt dan nog even na en 'Uitvoering stokt' is kapot en wordt eerst gemaakt.
 // Zonder JavaScript staan de blokken netjes op een rij en werken de links gewoon.
 (function () {
   var PP = window.PP, M = window.Matter, arena = document.querySelector('.arena');
   if (!M || !arena) return;
   var bl = [].slice.call(arena.querySelectorAll('.blok')), knop = document.getElementById('orde');
-  var motor, lijf = [], bw, bh, B, H, orde = false, sleep = null, net = false, zicht = true, loopt = false, rest = 0, vorige = 0;
+  var motor, lijf = [], bw, bh, B, H, orde = false, sleep = null, net = false, zicht = true, loopt = false, rest = 0, vorige = 0, stilte = 0, sinds = 0, klokken = [], omhoog = null;
+  // wanneer elk blok zijn nieuwe woord krijgt, in milliseconden na de klik
+  var WANNEER = { strategie: 450, coaching: 600, facilitatie: 2350, realisatie: 1500 };
   arena.classList.add('los');
   knop.hidden = false;
 
-  function zet() { lijf.forEach(function (f, i) { bl[i].style.transform = 'translate(' + (f.position.x - bw / 2) + 'px,' + (f.position.y - bh / 2) + 'px) rotate(' + f.angle + 'rad)'; }); }
+  // het kapotte blok bestaat uit drie scherven met samen dezelfde tekst
+  var kapot = arena.querySelector('[data-d=realisatie]');
+  function woord(b, tekst) {
+    b.textContent = '';
+    if (b !== kapot) { b.textContent = tekst; return; }
+    var t = document.createElement('span'); t.className = 'lees'; t.textContent = tekst; b.appendChild(t);
+    for (var i = 1; i < 4; i++) { var c = document.createElement('span'); c.className = 'scherf s' + i; c.setAttribute('aria-hidden', 'true'); c.textContent = tekst; b.appendChild(c); }
+  }
+  woord(kapot, kapot.dataset.voor);
+  kapot.classList.add('kapot');
+  kapot.style.background = 'none';
+
+  function zet() {
+    lijf.forEach(function (f, i) {
+      var t = orde && f.tril || 0;
+      bl[i].style.transform = 'translate(' + (f.position.x - bw / 2 + t * 5) + 'px,' + (f.position.y - bh / 2 - Math.abs(t) * 9) + 'px) rotate(' + (f.angle + t * .075) + 'rad)';
+    });
+  }
   function bouw() {
     B = arena.clientWidth; H = arena.clientHeight;
     if (!B) return;
@@ -16,9 +36,8 @@
     arena.style.setProperty('--bw', bw + 'px'); arena.style.setProperty('--bh', bh + 'px'); arena.style.setProperty('--bf', Math.max(17, Math.min(26, bw * .103)) + 'px');
     motor = M.Engine.create({ gravity: { y: 1 } });
     var R = M.Bodies.rectangle, vast = { isStatic: true, friction: 1 };
-    // begin en draaiing zo gekozen dat elk blok op elke schermbreedte leesbaar terechtkomt
-    lijf = [[.54, -.45], [.45, -.44], [.32, .19], [.4, .52]].map(function (q, i) {
-      var f = R(B * q[0], -bh - i * bh * 2.1, bw, bh, { angle: q[1], friction: .9, frictionStatic: 2, restitution: .12, density: .002, chamfer: { radius: 14 } });
+    lijf = bl.map(function (b, i) {
+      var q = start(i), f = R(q.x, q.y, bw, bh, { angle: q.a, friction: .9, frictionStatic: 2, restitution: .12, density: .002, chamfer: { radius: 14 } });
       M.Body.setInertia(f, f.inertia * 5); return f;
     });
     M.Composite.add(motor.world, [R(B / 2, H + 100, B * 3, 200, vast), R(-100, 0, 200, H * 9, vast), R(B + 100, 0, 200, H * 9, vast)].concat(lijf));
@@ -26,14 +45,31 @@
     else if (PP.stil()) for (var i = 0; i < 500; i++) M.Engine.update(motor, 16.6);
     zet();
   }
+  // begin en draaiing zo gekozen dat elk blok op elke schermbreedte leesbaar terechtkomt
+  function start(i) { var q = [[.54, -.45], [.45, -.44], [.32, .19], [.4, .52]][i]; return { x: B * q[0], y: -bh - i * bh * 2.1, a: q[1] }; }
   // geordend: twee aan twee op de vloer
   function doel(i) { return { x: B / 2 + (i % 2 ? 1 : -1) * (bw / 2 + 6), y: H - bh / 2 - 4 - (i < 2 ? bh + 12 : 0) }; }
   function stap() {
     M.Engine.update(motor, 16.6);
+    var nu = performance.now() - sinds;
+    // omgooien: eerst schieten de blokken omhoog, dan vallen ze net als bij het begin
+    if (omhoog) {
+      var k = Math.min(1, nu / 550);
+      lijf.forEach(function (f, i) {
+        var a = omhoog[i], b = start(i), e = k * k;
+        M.Body.setPosition(f, { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * e }); M.Body.setAngle(f, a.a + (b.a - a.a) * e);
+      });
+      if (k === 1) { omhoog = null; bouw(); }
+    }
     if (orde) lijf.forEach(function (f, i) {
       var d = doel(i), k = .13;
       M.Body.setPosition(f, { x: f.position.x + (d.x - f.position.x) * k, y: f.position.y + (d.y - f.position.y) * k });
       M.Body.setAngle(f, Math.atan2(Math.sin(f.angle), Math.cos(f.angle)) * (1 - k));
+      f.tril = 0;
+      if (bl[i].dataset.d === 'facilitatie') [[800, 340, 1], [1320, 260, .7], [1800, 420, 1.25]].forEach(function (s) {
+        var t = (nu - s[0]) / s[1];
+        if (t > 0 && t < 1) f.tril = Math.sin(t * Math.PI) * Math.sin(nu * .058) * s[2];
+      });
     });
   }
   function loop(t) {
@@ -42,20 +78,27 @@
     var n = 0;
     while (rest >= .0166) { stap(); rest -= .0166; n++; }
     if (n) zet();
-    wek();
+    // ligt alles stil, dan stopt het rekenen tot er weer iets gebeurt
+    var beweegt = sleep || performance.now() - sinds < 2700 || lijf.some(function (f) { return f.speed > .12 || f.angularSpeed > .002; });
+    stilte = beweegt ? 0 : stilte + 1;
+    if (stilte < 40) wek();
   }
   function wek() { if (!loopt && zicht && !PP.stil()) { loopt = true; requestAnimationFrame(loop); } }
-  if (window.IntersectionObserver) new IntersectionObserver(function (e) { zicht = e[0].isIntersecting; wek(); }).observe(arena);
+  if (window.IntersectionObserver) new IntersectionObserver(function (e) { zicht = e[0].isIntersecting; if (stilte < 40) wek(); }).observe(arena);
 
   knop.addEventListener('click', function () {
     orde = !orde;
     knop.textContent = orde ? 'Gooi alles weer om' : 'Breng orde';
-    bl.forEach(function (b) { b.textContent = orde ? b.dataset.na : b.dataset.voor; });
-    if (PP.stil()) { bouw(); return; }
-    lijf.forEach(function (f, i) {
-      M.Body.setStatic(f, orde);
-      if (!orde) { M.Body.setVelocity(f, { x: (i % 2 ? -1 : 1) * (3 + Math.random() * 4), y: -9 - Math.random() * 5 }); M.Body.setAngularVelocity(f, (i % 2 ? -1 : 1) * (.05 + Math.random() * .06)); }
+    klokken.forEach(clearTimeout); klokken = []; sinds = performance.now(); stilte = 0;
+    function later(f, ms) { if (PP.stil()) f(); else klokken.push(setTimeout(f, ms)); }
+    bl.forEach(function (b) {
+      b.classList.remove('om');
+      later(function () { woord(b, orde ? b.dataset.na : b.dataset.voor); b.classList.add('om'); }, orde ? WANNEER[b.dataset.d] : 0);
     });
+    later(function () { kapot.classList.toggle('kapot', !orde); }, orde ? 950 : 0);
+    if (PP.stil()) { bouw(); return; }
+    omhoog = orde ? null : lijf.map(function (f) { return { x: f.position.x, y: f.position.y, a: f.angle }; });
+    lijf.forEach(function (f) { M.Body.setStatic(f, true); });
     wek();
   });
 
@@ -64,8 +107,8 @@
   arena.addEventListener('dragstart', function (e) { e.preventDefault(); });
   arena.addEventListener('pointerdown', function (e) {
     var i = bl.indexOf(e.target.closest('.blok'));
-    if (i < 0 || orde || e.button || PP.stil() || e.pointerType !== 'mouse') return;
-    sleep = { f: lijf[i], p: punt(e) };
+    if (i < 0 || orde || omhoog || e.button || PP.stil() || e.pointerType !== 'mouse') return;
+    sleep = { f: lijf[i], p: punt(e) }; stilte = 0; wek();
   });
   addEventListener('pointermove', function (e) {
     if (!sleep) return;
@@ -76,7 +119,7 @@
     }
     if (sleep.c) sleep.c.pointA = p;
   });
-  function los() { if (sleep && sleep.c) { M.Composite.remove(motor.world, sleep.c); net = true; setTimeout(function () { net = false; }, 60); } sleep = null; }
+  function los() { if (sleep && sleep.c) { M.Composite.remove(motor.world, sleep.c); net = true; setTimeout(function () { net = false; }, 60); } sleep = null; stilte = 0; }
   addEventListener('pointerup', los); addEventListener('pointercancel', los);
   arena.addEventListener('click', function (e) { if (net) e.preventDefault(); }, true);
 
@@ -84,7 +127,7 @@
   PP.blokken = function () { return bl.map(function (b, i) { return PP.plek(b, lijf[i].angle); }); };
   PP.weg();
   var breedte = innerWidth, wacht;
-  addEventListener('resize', function () { clearTimeout(wacht); wacht = setTimeout(function () { if (innerWidth !== breedte) { breedte = innerWidth; bouw(); } }, 150); });
+  addEventListener('resize', function () { clearTimeout(wacht); wacht = setTimeout(function () { if (innerWidth !== breedte) { breedte = innerWidth; stilte = 0; bouw(); wek(); } }, 150); });
   bouw();
   wek();
 })();

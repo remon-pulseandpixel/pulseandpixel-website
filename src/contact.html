@@ -5,8 +5,9 @@
 </div>
 
 <div class="knoop">
-<div class="knoop-beeld" aria-hidden="true" hidden><svg><defs><linearGradient id="ppKnoop" gradientUnits="userSpaceOnUse" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#D80130"></stop><stop offset=".35" stop-color="#8A4A78"></stop><stop offset=".68" stop-color="#5E8FB0"></stop><stop offset="1" stop-color="#07BCD4"></stop></linearGradient></defs><path pathLength="1" fill="none" stroke="url(#ppKnoop)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path></svg><div class="podium"></div></div>
-<p>Vertel me waar de knoop zit. Samen halen we hem eruit.</p>
+<div class="knoop-beeld" aria-hidden="true" hidden><svg><defs><linearGradient id="ppKnoop" gradientUnits="userSpaceOnUse" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#D80130"></stop><stop offset=".35" stop-color="#8A4A78"></stop><stop offset=".68" stop-color="#5E8FB0"></stop><stop offset="1" stop-color="#07BCD4"></stop></linearGradient></defs><path fill="none" stroke="url(#ppKnoop)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path><rect width="13" height="13" fill="#07BCD4"></rect></svg></div>
+<p class="knoop-kop">Vertel me waar de knoop zit. Samen halen we hem eruit.</p>
+<p class="knoop-tip" hidden>Strijk over de knoop, of vul het formulier in.</p>
 </div>
 
 <div class="contact-list">
@@ -38,6 +39,10 @@
 </div>
 <div><h2>Stuur me een bericht</h2><p>Ik lees alles zelf en reageer zo snel mogelijk.</p></div>
 </div>
+<div class="mee" hidden>
+<p id="mee-kop">Dit herken je bij jullie</p>
+<ul role="list" aria-labelledby="mee-kop"></ul>
+</div>
 <div class="row">
 <div><label>Voornaam *<input type="text" name="voornaam" required autocomplete="given-name"></label></div>
 <label>Achternaam<input type="text" name="achternaam" autocomplete="family-name"></label>
@@ -47,12 +52,14 @@
 <label>Organisatie<input type="text" name="organisatie" autocomplete="organization"></label>
 <label>Telefoon<input type="tel" name="telefoon" autocomplete="tel"></label>
 </div>
+<input type="hidden" name="herkend" value="">
 <label>Waar kan ik je mee helpen? *<textarea name="bericht" rows="6" required></textarea></label>
 <label class="check"><input type="checkbox" name="privacy" value="akkoord" required><span>Ik ga akkoord met de verwerking van mijn gegevens volgens de <a href="/privacy/">privacyverklaring</a>. *</span></label>
 <p class="form-note">Velden met een * zijn verplicht.</p>
 <button type="submit" class="btn btn-primary">Verstuur bericht</button>
 </form>
 </section>
+<script src="/assets/js/herken.js"></script>
 <script src="/assets/js/contact.js"></script>
 <script src="/assets/js/pixels.js"></script>
 <script src="/assets/js/knoop.js"></script>

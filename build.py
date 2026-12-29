@@ -41,24 +41,28 @@ ICONS = {
 }
 SERVICES = [
  dict(id="strategie", name="Strategie", color="#D80130", fg="#ffffff", sub="Als de richting niet scherp is", ask="Bespreek je strategische vraag",
+  herken=["Koers niet scherp", "Losse initiatieven", "Klantbeleving sluit niet aan"],
   voor="Koers niet scherp", na="Heldere koers", kort="Een koers die klopt voor je klanten én je medewerkers.",
   intro="Strategie begint bij mensen: je klanten, je medewerkers en wat jullie samen willen bereiken. Geen dik rapport dat in de la verdwijnt, maar slimme keuzes en een koers die je team herkent en kan uitvoeren. Technologie is daarbij een middel, nooit het doel.",
   recog=["Je markt verandert snel, maar de richting is niet scherp.","Visie, processen en klantbeleving sluiten niet aan.","Veel losse initiatieven, maar weinig samenhang."],
   steps=[("Essentie","We starten bij jullie waarden, cultuur en ambitie, en bij wat klanten en medewerkers echt nodig hebben."),("Analyse","We kijken scherp naar wat werkt en wat niet: oorzaken in plaats van symptomen."),("Samen kiezen","Met het team aan tafel maken we keuzes: schrappen wat niet bijdraagt, versterken wat werkt."),("Vertalen naar actie","De koers wordt een concreet plan met haalbare stappen. Waar nodig blijf ik betrokken bij de uitvoering.")],
   results=["Een heldere koers en positionering","Een verhaal dat team en klanten begrijpen","Concrete stappen, klaar om uit te voeren"]),
  dict(id="coaching", name="Coaching", color="#8A4A78", fg="#ffffff", sub="Als je als leider vooral op wilskracht draait", ask="Bespreek je coachvraag",
+  herken=["Trage besluiten", "Alles op wilskracht", "Geen ruimte voor reflectie"],
   voor="Trage besluiten", na="Betere keuzes", kort="Voor leiders in tijden van verandering.",
   intro="Coaching voor leiders in tijden van verandering en hoge verwachtingen. Eerlijk en confronterend waar nodig, altijd constructief. Leiderschap zie ik niet als functie, maar als gedrag dat van binnenuit mag groeien.",
   recog=["Communicatie hapert en besluiten gaan te traag.","De uitvoering blijft achter bij de verwachtingen.","Je draait op wilskracht, zonder ruimte voor reflectie."],
   steps=[("Intake","Eén-op-één, vertrouwelijk en face-to-face. We maken je vraag helder en bepalen wat je wilt bereiken."),("Reflectie","Ik houd je een spiegel voor: waar sta je en wat houdt je tegen?"),("Richting","Je kiest wat bij jou past en wat werkt voor je team en je klanten."),("Plan","We sluiten af met een realistisch plan en concrete vervolgstappen.")],
   results=["Meer zelfinzicht en overzicht","Keuzes die bij jou passen","Leiderschap dat rust uitstraalt"]),
  dict(id="facilitatie", name="Facilitatie", color="#5E8FB0", fg="#111111", sub="Als verandering weerstand oproept", ask="Bespreek een sessie of training",
+  herken=["Weerstand", "Langs elkaar heen", "Veel gepraat, weinig afspraken"],
   voor="Weerstand", na="Draagvlak", kort="Workshops, sessies en trainingen die teams in beweging brengen.",
   intro="Innovatie werkt pas als medewerkers de verandering begrijpen en erachter staan. Daarom train ik teams en begeleid ik de sessies waarin het echte gesprek gevoerd wordt: interactief, op maat en het liefst op locatie.",
   recog=["Verandering wordt opgelegd en roept weerstand op.","Afdelingen spreken elk hun eigen taal en praten langs elkaar heen.","Sessies leveren veel gepraat op, maar weinig afspraken."],
   steps=[("Voorbereiden","We bepalen samen het doel, de deelnemers en de vorm: training, workshop, strategiesessie of heidag."),("Faciliteren","Een heldere structuur waarin iedereen aan het woord komt, ook de stillere stemmen."),("Verdiepen","Trainingen over leiderschap bij innovatie, verandering begeleiden, klantgerichtheid en gezond omgaan met nieuwe technologie."),("Vastleggen","Elke sessie eindigt met concrete afspraken en een duidelijke vervolgstap.")],
   results=["Een gedeelde taal over innovatie","Draagvlak in plaats van weerstand","Afspraken waar het team achter staat"]),
  dict(id="realisatie", name="Realisatie", color="#07BCD4", fg="#111111", sub="Als er plannen liggen, maar de uitvoering stokt", ask="Bespreek je project",
+  herken=["Uitvoering stokt", "Niemand trekt de kar", "Nieuw systeem moet landen"],
   voor="Uitvoering stokt", na="Werk dat af is", kort="Ik zorg dat het werk echt wordt afgemaakt.",
   intro="Ik help plannen omzetten in resultaten die blijven. Daarvoor verbind ik de visie met de dagelijkse praktijk, met oog voor de mensen die het moeten doen.",
   recog=["Er liggen ambitieuze plannen, maar de uitvoering stokt.","Verandering loopt vertraging op en niemand trekt de kar.","Een nieuw systeem moet landen bij alle betrokkenen."],
@@ -72,7 +76,12 @@ def blok(s, tekst, href, extra=""):
     return f'<a class="blok" href="{href}#{s["id"]}" data-d="{s["id"]}" {extra}style="background: {s["color"]}; color: {s["fg"]}">{tekst}</a>'
 
 def blokken():
-    return "\n".join(blok(s, s["voor"], "/diensten/", f'data-voor="{s["voor"]}" data-na="{s["na"]}" draggable="false" ') for s in SERVICES)
+    return "\n".join(blok(s, s["voor"], "/diensten/", f'data-voor="{s["voor"]}" data-na="{s["na"]}" data-herken="{s["voor"]}" draggable="false" ') for s in SERVICES)
+
+# Knoppen met wat mensen herkennen, om en om per dienst. Een aangeklikte knop gaat mee naar het contactformulier (herken.js).
+def keuzes(behalve=None):
+    return "\n".join(f'<a class="keus" href="#{s["id"]}" data-d="{s["id"]}" data-herken="{s["herken"][i]}"><i aria-hidden="true" style="background: {s["color"]}"></i>{s["herken"][i]}</a>'
+                     for i in range(3) for s in SERVICES if s is not behalve)
 
 def diensten():
     kaarten = "\n".join("<li>" + blok(s, f'<strong>{s["name"]}</strong><span>{s["kort"]}</span><span class="na">{s["na"]}</span>', "") + "</li>" for s in SERVICES)
@@ -83,6 +92,10 @@ def diensten():
 <ul class="kaarten" role="list">
 {kaarten}
 </ul>
+<div class="ander"><h2>Of begin bij wat je herkent</h2>
+<div class="keuzes">
+{keuzes()}
+</div></div>
 </section>''']
     for s in SERVICES:
         c = s["color"]
@@ -92,7 +105,6 @@ def diensten():
             line = f'<i aria-hidden="true" style="background: {c}"></i>' if i < 4 else ""
             steps.append(f'<li><div aria-hidden="true"><span class="num" style="background: {c}; color: {s["fg"]}">{i}</span>{line}</div><strong>{t}</strong><span>{d}</span></li>')
         res = "\n".join(f'<li>{CHECK.format(c=c)}{r}</li>' for r in s["results"])
-        ander = "\n".join(blok(o, o["voor"], "") for o in SERVICES if o is not s)
         out.append(f'''<section class="wrap pb-l dienst" id="{s["id"]}" aria-labelledby="{s["id"]}-titel">
 <p class="terug"><a class="more-link" href="#kies"><span aria-hidden="true">←</span> Alle diensten</a></p>
 <div class="blok groot" data-d="{s["id"]}" style="background: {c}; color: {s["fg"]}">
@@ -115,11 +127,14 @@ def diensten():
 <div class="results"><div><h3 class="kicker">Dit levert het op</h3><ul role="list">
 {res}
 </ul></div>
-<a href="/contact/?over={s["id"]}#bericht" class="btn btn-primary">{s["ask"]}</a></div>
+<div class="results-actie"><a href="/contact/?over={s["id"]}#bericht" class="btn btn-primary">{s["ask"]}</a>
+<p class="neemmee" hidden></p></div></div>
 </div>
 <div class="ander"><h3>Of herken je dit?</h3>
-{ander}
-<a class="more-link" href="#kies">Alle diensten</a></div>
+<div class="keuzes">
+{keuzes(s)}
+</div>
+<a class="more-link" href="#kies"><span aria-hidden="true">←</span> Alle diensten</a></div>
 </section>''')
     out.append('''<section class="wrap pb-l">
 <figure class="card proof">
@@ -129,7 +144,7 @@ def diensten():
 </figure>
 </section>''')
     out.append(cta("Benieuwd welke aanpak past?", "Je hoeft nog niet te kiezen. Vertel me wat er speelt, dan bekijken we in een gratis gesprek wat er nodig is.", foto=True))
-    out.append('<script src="/assets/js/pixels.js"></script>\n<script src="/assets/js/diensten.js"></script>')
+    out.append('<script src="/assets/js/herken.js"></script>\n<script src="/assets/js/pixels.js"></script>\n<script src="/assets/js/diensten.js"></script>')
     return "\n\n".join(out)
 
 NAV = [("/", "Home"), ("/diensten/", "Diensten"), ("/over-remon/", "Over Rémon"), ("/contact/", "Contact")]

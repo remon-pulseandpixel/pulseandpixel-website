@@ -99,6 +99,12 @@ h1{margin:0 0 24px;font-size:72px;line-height:1;font-weight:500;letter-spacing:-
 .arena .blok{padding:36px 14px;text-align:center;font-size:22px}
 .arena.los{display:block;position:relative;height:460px}
 .arena.los .blok{position:absolute;left:0;top:0;width:var(--bw);height:var(--bh);padding:4px 12px;display:flex;align-items:center;justify-content:center;font-size:var(--bf);user-select:none;-webkit-user-select:none;will-change:transform;touch-action:pan-y}
+.blok.om{animation:ppom .45s ease-out}@keyframes ppom{0%{filter:brightness(1.12)}100%{filter:none}}
+/* het kapotte blok: drie scherven die bij 'Breng orde' weer in elkaar schuiven */
+.scherf{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:4px 12px;border-radius:16px;background:#07BCD4;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.lees{position:absolute;opacity:0}
+.s1{clip-path:polygon(0 0,57% 0,52% 24%,60% 45%,51% 66%,56% 100%,0 100%)}.s2{clip-path:polygon(56.6% 0,80% 0,86% 25%,100% 38%,100% 100%,55.6% 100%,50.6% 66%,59.6% 45%,51.6% 24%)}.s3{clip-path:polygon(79.6% 0,100% 0,100% 38.6%,85.6% 25.4%)}
+.kapot .s1{transform:translate(-3px,1px) rotate(-1.6deg)}.kapot .s2{transform:translate(5px,3px) rotate(2.4deg)}.kapot .s3{transform:translate(13px,-9px) rotate(17deg)}
 .arena .blok:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 .arena-voet{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;margin-top:18px}
 .arena-voet p{margin:0;color:#3D4247}.arena-voet strong{display:block;font-weight:500;color:#111}.arena-voet .btn{flex:none;padding:12px 22px;font-size:16px}
@@ -113,9 +119,13 @@ h1{margin:0 0 24px;font-size:72px;line-height:1;font-weight:500;letter-spacing:-
 .groot{border-radius:28px;padding:36px 48px;margin-bottom:20px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 40px}
 .groot h2{margin:0;font-size:64px;line-height:1.05;font-weight:500;letter-spacing:-.03em}.groot h2 > span{display:block;margin-bottom:14px;font-size:22px;letter-spacing:0}.groot p{margin:0 0 8px;font-size:20px;font-weight:400}
 .podium{position:relative;min-height:360px;display:flex;align-items:center;justify-content:center}.podium svg{width:55%}.pixels-aan .podium svg{display:none}
-.ander{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}.ander h3{margin:0 12px 0 0;font-size:20px;font-weight:500}.ander .blok{padding:14px 20px;border-radius:12px}.ander .blok:hover{text-decoration:underline;text-underline-offset:4px}.ander .more-link{margin:0 0 0 auto}
+.ander{margin-top:40px}.ander h2,.ander h3{margin:0 0 18px;font-size:24px;line-height:1.25;font-weight:500}.ander .more-link{margin:18px 0 0}
+.keuzes{display:flex;flex-wrap:wrap;gap:12px}
+.keus{display:inline-flex;align-items:center;gap:12px;padding:12px 20px;border:1px solid #C9CFD5;border-radius:14px;background:#fff;color:#111;font-weight:500;line-height:1.3;text-decoration:none;transition:transform .15s,border-color .15s}
+.keus i{flex:none;width:12px;height:12px;transition:transform .15s}.keus:hover{color:#111;border-color:#111;transform:translateY(-2px)}.keus:hover i{transform:scale(1.35) rotate(12deg)}.keus.gekozen{background:#F2F6F8;border-color:#767D84}
+.results-actie{max-width:380px}.neemmee{margin:12px 0 0;font-size:16px;color:#4A5056}
 /* pixels die meereizen van pagina naar pagina */
-#pixels{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+#pixels{position:absolute;left:0;top:0;z-index:2;pointer-events:none}
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 
 /* diensten */
@@ -174,7 +184,8 @@ h1{margin:0 0 24px;font-size:72px;line-height:1;font-weight:500;letter-spacing:-
 /* contact */
 .contact-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto auto auto 1fr;gap:36px 64px}
 .contact-grid > *{grid-column:1}.contact-grid .form{grid-column:2;grid-row:1/5}
-.knoop-beeld{position:relative;height:230px}.knoop svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.knoop path{stroke-dasharray:1 1}.knoop .podium{position:absolute;inset:0 0 24px;min-height:0}.knoop p{margin:18px 0 0;font-size:20px;font-weight:500}
+.knoop-beeld{position:relative;height:230px;touch-action:pan-y;cursor:grab}.knoop svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.knoop p{text-wrap:balance;margin:18px 0 0;font-size:20px;font-weight:500}.knoop .knoop-tip{margin-top:4px;font-size:17px;font-weight:400;color:#4A5056}
+.mee p{margin:0 0 10px}.mee ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}.mee button{border:0;border-radius:10px;padding:11px 14px;font:inherit;font-size:16px;font-weight:500;line-height:1.25;cursor:pointer}.mee button::after{content:"×";margin-left:10px}
 .after h2{margin:0 0 20px;font-size:21px;font-weight:500}
 .after ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px}
 .after li{display:flex;gap:14px;color:#3D4247}
@@ -238,7 +249,7 @@ h1{margin:0 0 24px;font-size:72px;line-height:1;font-weight:500;letter-spacing:-
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .pp-beat,.pp-ecg,.pp-bit{animation:none}.pp-ecg{opacity:0}
-  .service-card,.service-card .sq{transition:none}
+  .service-card,.service-card .sq,.keus,.keus i,.scherf{transition:none}.blok.om{animation:none}
 }
 
 /* responsive */
@@ -288,8 +299,8 @@ h1{margin:0 0 24px;font-size:72px;line-height:1;font-weight:500;letter-spacing:-
   .hero{grid-template-columns:minmax(0,1fr);gap:36px}.arena.los{height:330px}.arena-voet .btn{padding:12px 18px}
   .kaarten{gap:12px}.kaarten .blok{min-height:0;padding:22px 20px;border-radius:20px;gap:6px}.kaarten strong{font-size:24px}.kaarten .na{padding-top:10px;font-size:17px}
   .dienst{padding-top:20px}.terug{margin-bottom:12px}.groot{padding:24px 20px;border-radius:20px;margin-bottom:12px}.groot h2{font-size:38px}.groot h2 > span{font-size:19px;margin-bottom:8px}.groot p{font-size:17px}
-  .podium{min-height:260px;order:-1}.ander h3{flex-basis:100%}.ander .blok{padding:12px 16px}.ander .more-link{margin:0;flex-basis:100%}
-  .knoop-beeld{height:170px}.knoop p{font-size:18px}.eyebrow{font-size:13px;letter-spacing:.06em;margin-bottom:14px}
+  .podium{min-height:260px;order:-1}.ander{margin-top:32px}.ander h2,.ander h3{font-size:21px;margin-bottom:14px}.keuzes{gap:8px}.keus{padding:11px 14px;gap:10px;font-size:16px}.results-actie{width:100%;max-width:none}
+  .knoop-beeld{height:170px}.knoop p{font-size:18px}.knoop .knoop-tip{font-size:16px}.eyebrow{font-size:13px;letter-spacing:.06em;margin-bottom:14px}
   .btns .btn,.cta .btn{padding:14px 20px;font-size:16px}
   .hero .photo-card{aspect-ratio:1}
   .hero-over{gap:0}.hero-over .hero-text{display:contents}

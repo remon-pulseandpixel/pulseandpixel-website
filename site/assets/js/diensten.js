@@ -1,7 +1,7 @@
 // Diensten: vier kaarten, waarvan er een tegelijk opengaat. Het openen zelf doet de browser via het adres
 // (#strategie), dus ook zonder JavaScript en met de terugknop. Dit script laat de kaart en de pixels meebewegen.
 (function () {
-  var PP = window.PP, bron = null;
+  var PP = window.PP, bron = null, geklikt = null;
   var delen = [].slice.call(document.querySelectorAll('.dienst'));
   function open() { return delen.filter(function (d) { return '#' + d.id === location.hash; })[0]; }
   function zichtbaar() { return [].slice.call(document.querySelectorAll('.blok[data-d]')).filter(function (b) { return b.offsetWidth; }); }
@@ -13,7 +13,12 @@
     var kaart = lijst && !(PP.stand && PP.stand()) && lijst.filter(function (p) { return p.id === d.id; });
     PP.toon(d.id, d.querySelector('.podium'), !eerste && kaart && kaart.length ? kaart : null);
   }
-  document.addEventListener('click', function (e) { var a = e.target.closest('a[href^="#"]'); if (a) bron = plekken(); });
+  document.addEventListener('click', function (e) { var a = e.target.closest('a[href^="#"]'); if (!a) return;
+    PP.onthoud(); bron = plekken();
+    // de knop waarop je klikt groeit uit tot de dienst
+    var b = e.target.closest('.blok, .keus');
+    if (b) { geklikt = PP.plek(b); bron = [geklikt].concat(bron.filter(function (p) { return p.id !== geklikt.id; })); }
+  });
   addEventListener('hashchange', function () {
     var d = open() || document.getElementById('kies');
     scrollTo({ top: 0, behavior: 'instant' });
