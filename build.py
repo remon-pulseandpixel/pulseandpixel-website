@@ -207,7 +207,7 @@ def shell(path, title, desc, body, robots):
 <a href="/algemene-voorwaarden/">Algemene voorwaarden</a>
 </div>
 </div>
-<div class="bar"><div>© {YEAR} Pulse &amp; Pixel · KvK 97338664 · BTW NL005264117B51</div></div>
+<div class="bar"><div>© {YEAR} Pulse &amp; Pixel · KvK 97338664 · <span class="nowrap">BTW NL005264117B51</span></div></div>
 </footer>
 </body>
 </html>
