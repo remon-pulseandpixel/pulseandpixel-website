@@ -103,8 +103,8 @@ def diensten():
 <a href="/contact/?over={s["id"]}#bericht" class="btn btn-secondary">{s["ask"]}</a></div>
 </article>
 </section>''')
-    out.append('''<section class="wrap pt-m pb-l">
-<figure class="proof">
+    out.append('''<section class="wrap pb-l">
+<figure class="card proof">
 <svg aria-hidden="true" viewBox="0 0 300 24"><path d="M0 20 H40 L48 17 L54 20 H64 L70 23 L78 3 L86 22 L91 18 H102 L112 15 L120 20 H300" fill="none" stroke="#D80130" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path></svg>
 <blockquote>“Rémon combineert strategisch inzicht met een hands-on mentaliteit, waardoor we in korte tijd grote stappen konden zetten.”</blockquote>
 <figcaption><strong>Peter van de Kraats</strong><br>Eigenaar, SpareParts Watches</figcaption>

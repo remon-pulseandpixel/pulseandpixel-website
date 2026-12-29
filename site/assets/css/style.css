@@ -139,13 +139,11 @@ h1{margin:0 0 24px;font-size:72px;line-height:1;font-weight:500;letter-spacing:-
 .quals li{display:flex;flex-direction:column;gap:2px}
 .quals strong{font-weight:500;font-size:19px;line-height:1.35}
 .quals .ben{margin-top:4px;color:#3D4247;text-wrap:pretty}
-.exp{margin:0;padding:0;list-style:none;border-top:1px solid #E3E6E9}
-.exp li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 56px;padding:28px 0;border-bottom:1px solid #E3E6E9}
-.exp h3{margin:0 0 4px;font-size:24px;line-height:1.3;font-weight:500}
-.exp p{margin:0}.exp li > p{font-size:19px;color:#3D4247}
-.proof{margin:0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;gap:20px 56px}
-.proof svg{display:block;width:100%;max-width:300px;height:auto;overflow:visible}
-.proof blockquote{grid-column:2;grid-row:1/3;margin:0;font-size:28px;line-height:1.35;letter-spacing:-.01em;text-wrap:balance}
+.exp p{margin:0}.exp .sq{width:14px;height:14px}.exp h3{margin-top:6px}.exp .card > p:last-child{color:#3D4247}
+/* klantquote als brede kaart, in dezelfde stijl als de kaarten erboven */
+.proof{margin:0;gap:18px;padding:40px 48px}.exp .card{padding:36px}.exp .proof{grid-column:1/-1}
+.proof svg{display:block;width:240px;max-width:100%;height:auto;overflow:visible}
+.proof blockquote{margin:0;max-width:860px;font-size:22px;line-height:1.45;text-wrap:pretty}
 .proof figcaption{color:#5A6066;font-size:15px}.proof strong{color:#111;font-weight:500;font-size:17px}
 .values{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px}
 .values div{display:flex;flex-direction:column;gap:10px}
@@ -251,7 +249,7 @@ h1{margin:0 0 24px;font-size:72px;line-height:1;font-weight:500;letter-spacing:-
   h1,.legal h1{font-size:50px}.eyebrow{font-size:13px;letter-spacing:.08em}
   .hero{grid-template-columns:minmax(0,8fr) minmax(0,5fr);gap:40px}.hero-over{align-items:start}
   .hero .pixels{grid-template-columns:repeat(3,16px);gap:5px}.hero .pixels span{width:16px;height:16px}
-  .svc{padding:36px}.svc-head{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 32px}
+  .svc,.proof{padding:36px}.svc-head{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 32px}
   .svc-intro > p{font-size:18px}.svc-title h2{font-size:34px}.svc-title{gap:18px}.icon-tile{width:76px;height:76px;border-radius:22px}.icon-tile svg{width:44px;height:44px}
 }
 @media (max-width:760px){
@@ -298,8 +296,7 @@ h1{margin:0 0 24px;font-size:72px;line-height:1;font-weight:500;letter-spacing:-
   .steps .num{width:32px;height:32px;font-size:15px}
   .results .btn{width:100%;text-align:center;padding:15px 20px}
   .form{padding:28px 20px}
-  .exp li{grid-template-columns:minmax(0,1fr);padding:22px 0}.exp li > p{font-size:17px}
-  .proof{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:18px}.proof blockquote{grid-column:auto;grid-row:auto;font-size:23px}
+  .proof{padding:24px 20px}.exp .card{padding:24px}.exp{gap:12px}.proof blockquote{font-size:19px}
   .values{grid-template-columns:minmax(0,1fr);gap:20px}.values div{display:grid;grid-template-columns:12px minmax(0,1fr);gap:2px 14px;align-items:center}.values p{grid-column:2}
   .legal{padding:56px 20px 80px}.legal h1{font-size:min(42px,10.6vw)}
   .site-footer .in{padding:40px 20px;gap:20px 32px}.site-footer .logo{height:84px}
@@ -332,7 +329,7 @@ h1{margin:0 0 24px;font-size:72px;line-height:1;font-weight:500;letter-spacing:-
   .site-header{position:static}.nav,.nav-cta,.btn,.form,.pixels,.site-footer nav,.site-footer .muted,.skip,.more,.more-link{display:none!important}
   .pt-top,.pt-m,.pt-l{padding-top:24px}.pb-xs,.pb-s,.pb-l{padding-bottom:20px}.svc{padding:16px 0;gap:20px}.card,.service-card,.quals .card{padding:12px 0}.cta-split{padding:16px 0}.site-footer .in{padding:16px 32px}
   h1,h2,h3{break-after:avoid}.values div,.service-card,.quote-block{break-inside:avoid}
-  .svc,.card,.cta,.testimonial,.proof,.exp li{break-inside:avoid}.quote-block{background:none;color:#111;border:1px solid #111}.quote-block p{color:#111!important}
+  .svc,.card,.cta,.testimonial,.proof{break-inside:avoid}.quote-block{background:none;color:#111;border:1px solid #111}.quote-block p{color:#111!important}
   .num{color:#111!important;border:1px solid #111}
   [hidden].steps{display:grid!important}
 }
