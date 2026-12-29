@@ -18,7 +18,7 @@ PIXELS = '''<div aria-hidden="true" class="pp-beat pixels">
 </div>'''
 
 def cta(title, text, foto=False):
-    avatar = '<div class="avatar"><img src="/assets/img/remon-avatar.webp" srcset="/assets/img/remon-avatar-120.webp 120w, /assets/img/remon-avatar.webp 240w" sizes="104px" width="240" height="238" loading="lazy" alt=""></div>' if foto else ""
+    avatar = '<div class="avatar"><img src="/assets/img/remon-avatar.webp" srcset="/assets/img/remon-avatar-120.webp 120w, /assets/img/remon-avatar.webp 240w" sizes="104px" width="240" height="238" loading="lazy" alt=""></div>' if foto else PIXELS.replace("pp-beat ", "")
     return f'''<section class="wrap pb-l">
 <div class="cta cta-split">
 {avatar}
@@ -217,6 +217,7 @@ BEDANKT = '''<section class="wrap pt-l pb-l">
 <div class="cta">
 <div class="avatar"><img src="/assets/img/remon-avatar.webp" srcset="/assets/img/remon-avatar-120.webp 120w, /assets/img/remon-avatar.webp 240w" sizes="104px" width="240" height="238" alt=""></div>
 <h1>Bedankt voor je bericht!</h1>
+<svg class="beat" aria-hidden="true" width="220" height="24" viewBox="0 0 440 48" fill="none" stroke="#D80130" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M2 40 H160 L172 36 L182 40 H200 L210 46 L222 6 L234 44 L242 38 H260 L276 32 L290 40 H438"></path></svg>
 <p>Ik lees het zelf en neem contact met je op om een moment te kiezen. Haast? Bel me gerust op <a class="nowrap" href="tel:+31615955884">06 15 955 884</a>.</p>
 <div class="btns btns-mid">
 <a href="/" class="btn btn-primary">Terug naar home</a>
@@ -227,6 +228,7 @@ BEDANKT = '''<section class="wrap pt-l pb-l">
 NOTFOUND = '''<section class="wrap pt-l pb-l">
 <p class="eyebrow">404</p>
 <h1>Deze pagina heeft geen hartslag.</h1>
+<svg class="pulse mb-m" aria-hidden="true" viewBox="0 0 1200 48"><path d="M0 40 H770" stroke="#111111" stroke-width="1"></path><g fill="#5E8FB0"><rect x="786" y="35" width="10" height="10"></rect><rect x="812" y="30" width="10" height="10"></rect><rect x="842" y="34" width="9" height="9"></rect><rect x="876" y="25" width="8" height="8"></rect><rect x="914" y="31" width="8" height="8"></rect></g><g fill="#07BCD4"><rect x="956" y="20" width="7" height="7"></rect><rect x="1002" y="27" width="6" height="6"></rect><rect x="1052" y="16" width="6" height="6"></rect><rect x="1106" y="22" width="5" height="5"></rect><rect x="1162" y="12" width="5" height="5"></rect></g></svg>
 <p class="lead mb-l">De pagina die je zoekt bestaat niet (meer). Misschien vind je het via een van deze links.</p>
 <div class="btns"><a href="/" class="btn btn-primary">Naar home</a><a href="/diensten/" class="btn btn-secondary">Bekijk diensten</a><a href="/contact/" class="btn btn-secondary">Contact</a></div>
 </section>'''
