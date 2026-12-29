@@ -147,6 +147,8 @@ def shell(path, title, desc, body, robots):
         data.append({"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": DOMAIN + "/"},
             {"@type": "ListItem", "position": 2, "name": kruimel, "item": url}]})
+    # Bedankt en 404 horen niet in Google en krijgen dus geen canonical
+    canon = "" if robots == "noindex" else f'<link rel="canonical" href="{url}">\n'
     ld = ""
     if data:
         ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": data}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c") + "</script>"
@@ -158,8 +160,7 @@ def shell(path, title, desc, body, robots):
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <meta name="robots" content="{robots}">
-<link rel="canonical" href="{url}">
-<link rel="preload" href="/assets/fonts/outfit-400.woff2" as="font" type="font/woff2" crossorigin>
+{canon}<link rel="preload" href="/assets/fonts/outfit-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/outfit-500.woff2" as="font" type="font/woff2" crossorigin>
 <style>{CSS}</style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">

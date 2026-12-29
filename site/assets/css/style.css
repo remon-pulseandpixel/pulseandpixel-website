@@ -321,6 +321,13 @@ h1{margin:0 0 24px;font-size:72px;line-height:1;font-weight:500;letter-spacing:-
 /* weinig hoogte, bijvoorbeeld een liggende telefoon of sterk vergroot: de koptekst scrollt mee */
 @media (max-height:500px){.site-header{position:static}.site-header .in{padding-top:10px;padding-bottom:10px}.pt-top{padding-top:32px}html{scroll-padding-top:16px}}
 
+/* hoog contrast (Windows): vlakken krijgen een rand, de merkkleuren blijven staan */
+@media (forced-colors:active){
+  .nav-cta,.svc,.card,.service-card,.cta,.quote-block,.recog,.form,.after .num{border:1px solid}
+  .num,.sq,.pixels span,.mini-pixels span,.squares span,.label span,.recog i,.values span,.contact-list span{forced-color-adjust:none}
+  .after .num{forced-color-adjust:auto}
+}
+
 @media print{
   .site-header{position:static}.nav,.nav-cta,.btn,.form,.pixels,.site-footer nav,.site-footer .muted,.skip,.more,.more-link{display:none!important}
   .pt-top,.pt-m,.pt-l{padding-top:24px}.pb-xs,.pb-s,.pb-l{padding-bottom:20px}.svc{padding:16px 0;gap:20px}.card,.service-card,.quals .card{padding:12px 0}.cta-split{padding:16px 0}.site-footer .in{padding:16px 32px}
