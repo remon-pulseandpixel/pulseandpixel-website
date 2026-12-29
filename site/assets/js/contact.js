@@ -45,7 +45,7 @@
       if (veld.hasAttribute('aria-invalid')) controleer(veld);
     });
   });
-  var knop = form.querySelector('button');
+  var knop = form.querySelector('button[type=submit]');
   var knoptekst = knop.textContent;
   form.addEventListener('submit', function (e) {
     var fout = velden.filter(function (veld) { return !controleer(veld); });
