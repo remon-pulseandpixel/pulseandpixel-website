@@ -100,6 +100,11 @@ h1{margin:0 0 24px;font-size:72px;line-height:1;font-weight:500;letter-spacing:-
 .arena.los{display:block;position:relative;height:460px}
 .arena.los .blok{position:absolute;left:0;top:0;width:var(--bw);height:var(--bh);padding:4px 12px;display:flex;align-items:center;justify-content:center;font-size:var(--bf);user-select:none;-webkit-user-select:none;will-change:transform;touch-action:pan-y}
 .blok.om{animation:ppom .45s ease-out}@keyframes ppom{0%{filter:brightness(1.12)}100%{filter:none}}
+/* 'Trage besluiten' typt, 'Koers niet scherp' zoekt een paar keer scherpte en blijft dan licht vervaagd */
+.rest{opacity:0}.streep{position:relative}.streep::after{content:"";position:absolute;left:1px;top:.12em;width:2px;height:1.05em;background:currentColor;animation:ppstreep 1s steps(1) infinite}@keyframes ppstreep{50%{opacity:0}}
+.arena.los .blok[data-d=strategie]{transition:box-shadow .5s}.arena.los .vaag{box-shadow:0 0 9px 2px rgba(216,1,48,.6)}
+.zoek{transition:filter .5s}.vaag .zoek{filter:blur(1.5px);animation:ppzoek 5s ease-in-out}.vaag:hover .zoek,.vaag:focus-visible .zoek,.arena .blok:not(.vaag) .zoek{filter:none;animation:none}
+@keyframes ppzoek{0%{filter:blur(3.5px)}18%{filter:blur(.4px)}36%{filter:blur(3px)}55%{filter:blur(.8px)}75%{filter:blur(2.4px)}100%{filter:blur(1.5px)}}
 /* het kapotte blok: drie scherven die bij 'Breng orde' weer in elkaar schuiven */
 .scherf{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:4px 12px;border-radius:16px;background:#07BCD4;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
 .lees{position:absolute;opacity:0}
@@ -249,7 +254,7 @@ h1{margin:0 0 24px;font-size:72px;line-height:1;font-weight:500;letter-spacing:-
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .pp-beat,.pp-ecg,.pp-bit{animation:none}.pp-ecg{opacity:0}
-  .service-card,.service-card .sq,.keus,.keus i,.scherf{transition:none}.blok.om{animation:none}
+  .service-card,.service-card .sq,.keus,.keus i,.scherf{transition:none}.blok.om,.vaag .zoek{animation:none}.zoek{transition:none}
 }
 
 /* responsive */

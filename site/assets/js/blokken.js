@@ -1,13 +1,14 @@
 // Home: vier blokken vallen door elkaar. Klik op wat je herkent, of breng orde.
 // 'Weerstand' stuiptrekt dan nog even na en 'Uitvoering stokt' is kapot en wordt eerst gemaakt.
+// 'Trage besluiten' typt de laatste letters steeds trager en is als laatste klaar. 'Koers niet scherp' zoekt scherpte.
 // Zonder JavaScript staan de blokken netjes op een rij en werken de links gewoon.
 (function () {
   var PP = window.PP, M = window.Matter, arena = document.querySelector('.arena');
   if (!M || !arena) return;
   var bl = [].slice.call(arena.querySelectorAll('.blok')), knop = document.getElementById('orde');
-  var motor, lijf = [], bw, bh, B, H, orde = false, sleep = null, net = false, zicht = true, loopt = false, rest = 0, vorige = 0, stilte = 0, sinds = 0, klokken = [], omhoog = null;
+  var motor, lijf = [], bw, bh, B, H, orde = false, sleep = null, net = false, zicht = true, loopt = false, rest = 0, vorige = 0, stilte = 0, sinds = 0, klokken = [], omhoog = null, begonnen = false;
   // wanneer elk blok zijn nieuwe woord krijgt, in milliseconden na de klik
-  var WANNEER = { strategie: 450, coaching: 600, facilitatie: 2350, realisatie: 1500 };
+  var WANNEER = { strategie: 450, coaching: 2700, facilitatie: 2350, realisatie: 1500 };
   arena.classList.add('los');
   knop.hidden = false;
 
@@ -19,7 +20,24 @@
     var t = document.createElement('span'); t.className = 'lees'; t.textContent = tekst; b.appendChild(t);
     for (var i = 1; i < 4; i++) { var c = document.createElement('span'); c.className = 'scherf s' + i; c.setAttribute('aria-hidden', 'true'); c.textContent = tekst; b.appendChild(c); }
   }
+  // typt een woord af vanaf letter n, met steeds langere pauzes. De plek van de letters ligt al vast, zodat niets verspringt.
+  var traag = arena.querySelector('[data-d=coaching]'), vaag = arena.querySelector('[data-d=strategie]');
+  function typ(tekst, n, wacht, pauzes) {
+    if (PP.stil()) { woord(traag, tekst); return; }
+    traag.textContent = ''; traag.setAttribute('aria-label', tekst);
+    var regel = document.createElement('span'), af = document.createElement('span'), streep = document.createElement('i'), rest = document.createElement('span');
+    streep.className = 'streep'; rest.className = 'rest';
+    regel.appendChild(af); regel.appendChild(streep); regel.appendChild(rest); traag.appendChild(regel);
+    function toon() { af.textContent = tekst.slice(0, n); rest.textContent = tekst.slice(n); }
+    toon();
+    pauzes.forEach(function (p) { wacht += p; klokken.push(setTimeout(function () { n++; toon(); }, wacht)); });
+    klokken.push(setTimeout(function () { streep.remove(); }, wacht + 1100));
+  }
+  function typTraag(wacht) { typ(traag.dataset.voor, 9, wacht, [300, 420, 600, 820, 1050, 1300]); }
+  // de vervaging zit alleen op het woord; het blok zelf krijgt een zachte rand
+  function maakVaag() { var s = document.createElement('span'); s.className = 'zoek'; s.textContent = vaag.dataset.voor; vaag.textContent = ''; vaag.appendChild(s); vaag.classList.add('vaag'); }
   woord(kapot, kapot.dataset.voor);
+  maakVaag();
   kapot.classList.add('kapot');
   kapot.style.background = 'none';
 
@@ -84,7 +102,7 @@
     if (stilte < 40) wek();
   }
   function wek() { if (!loopt && zicht && !PP.stil()) { loopt = true; requestAnimationFrame(loop); } }
-  if (window.IntersectionObserver) new IntersectionObserver(function (e) { zicht = e[0].isIntersecting; if (stilte < 40) wek(); }).observe(arena);
+  if (window.IntersectionObserver) new IntersectionObserver(function (e) { zicht = e[0].isIntersecting; if (zicht && !begonnen) { begonnen = true; if (!orde) { typTraag(1300); maakVaag(); } } if (stilte < 40) wek(); }).observe(arena);
 
   knop.addEventListener('click', function () {
     orde = !orde;
@@ -93,6 +111,16 @@
     function later(f, ms) { if (PP.stil()) f(); else klokken.push(setTimeout(f, ms)); }
     bl.forEach(function (b) {
       b.classList.remove('om');
+      if (b === traag) {
+        if (!orde) { typTraag(1900); return; }
+        woord(b, b.dataset.voor);
+        later(function () { typ(b.dataset.na, 6, 0, [120, 160, 220, 300, 400, 520, 660]); b.classList.add('om'); }, WANNEER.coaching);
+        return;
+      }
+      if (b === vaag) {
+        if (!orde) { maakVaag(); return; }
+        later(function () { b.classList.remove('vaag'); }, 200);
+      }
       later(function () { woord(b, orde ? b.dataset.na : b.dataset.voor); b.classList.add('om'); }, orde ? WANNEER[b.dataset.d] : 0);
     });
     later(function () { kapot.classList.toggle('kapot', !orde); }, orde ? 950 : 0);
