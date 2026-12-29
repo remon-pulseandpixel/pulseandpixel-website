@@ -105,8 +105,13 @@ h1{margin:0 0 24px;font-size:72px;line-height:1;font-weight:500;letter-spacing:-
 .arena.los .blok[data-d=strategie]{transition:box-shadow .5s}.arena.los .vaag{box-shadow:0 0 9px 2px rgba(216,1,48,.6)}
 .zoek{transition:filter .5s}.vaag .zoek{filter:blur(1.5px);animation:ppzoek 5s ease-in-out}.vaag:hover .zoek,.vaag:focus-visible .zoek,.arena .blok:not(.vaag) .zoek{filter:none;animation:none}
 @keyframes ppzoek{0%{filter:blur(3.5px)}18%{filter:blur(.4px)}36%{filter:blur(3px)}55%{filter:blur(.8px)}75%{filter:blur(2.4px)}100%{filter:blur(1.5px)}}
-/* het kapotte blok: drie scherven die bij 'Breng orde' weer in elkaar schuiven */
-.scherf{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:4px 12px;border-radius:16px;background:#07BCD4;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+/* het kapotte blok: drie scherven die bij 'Breng orde' in een keer weer heel worden */
+.scherf{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:4px 12px;border-radius:16px;background:#07BCD4;transition:transform .28s ease-out}
+.heel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:16px;background:#07BCD4;animation:ppheel .28s ease-out}@keyframes ppheel{0%{opacity:0}}
+/* 'Weerstand' stuiptrekt af en toe opzij, en nog een keer flink vlak voor het 'Draagvlak' wordt */
+.arena.los .stuipt{animation:ppstuip 5.2s 2.4s infinite}.arena.los .stuipt-na{animation:ppstuip-na 1.5s .75s}
+@keyframes ppstuip{0%,5%,13%,16%,27%,100%{translate:0}1.5%,2.2%{translate:-7px}3.6%{translate:5px}14%{translate:6px}17.5%,18.5%{translate:-5px}20%{translate:8px}22%{translate:-3px}}
+@keyframes ppstuip-na{0%,20%,44%,54%,100%{translate:0}5%,8%{translate:-9px}13%{translate:7px}29%,32%{translate:10px}37%{translate:-6px}60%,64%{translate:-11px}70%{translate:9px}78%,81%{translate:-7px}88%{translate:4px}}
 .lees{position:absolute;opacity:0}
 .s1{clip-path:polygon(0 0,57% 0,52% 24%,60% 45%,51% 66%,56% 100%,0 100%)}.s2{clip-path:polygon(56.6% 0,80% 0,86% 25%,100% 38%,100% 100%,55.6% 100%,50.6% 66%,59.6% 45%,51.6% 24%)}.s3{clip-path:polygon(79.6% 0,100% 0,100% 38.6%,85.6% 25.4%)}
 .kapot .s1{transform:translate(-3px,1px) rotate(-1.6deg)}.kapot .s2{transform:translate(5px,3px) rotate(2.4deg)}.kapot .s3{transform:translate(13px,-9px) rotate(17deg)}
@@ -254,7 +259,7 @@ h1{margin:0 0 24px;font-size:72px;line-height:1;font-weight:500;letter-spacing:-
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .pp-beat,.pp-ecg,.pp-bit{animation:none}.pp-ecg{opacity:0}
-  .service-card,.service-card .sq,.keus,.keus i,.scherf{transition:none}.blok.om,.vaag .zoek{animation:none}.zoek{transition:none}
+  .service-card,.service-card .sq,.keus,.keus i,.scherf{transition:none}.blok.om,.vaag .zoek{animation:none}.zoek{transition:none}.arena.los .stuipt,.arena.los .stuipt-na,.heel{animation:none}
 }
 
 /* responsive */

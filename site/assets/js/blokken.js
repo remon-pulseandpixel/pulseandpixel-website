@@ -1,6 +1,6 @@
 // Home: vier blokken vallen door elkaar. Klik op wat je herkent, of breng orde.
-// 'Weerstand' stuiptrekt dan nog even na en 'Uitvoering stokt' is kapot en wordt eerst gemaakt.
-// 'Trage besluiten' typt de laatste letters steeds trager en is als laatste klaar. 'Koers niet scherp' zoekt scherpte.
+// 'Weerstand' stuiptrekt af en toe, ook nog even vlak voor het 'Draagvlak' wordt. 'Uitvoering stokt' is kapot en wordt gemaakt.
+// 'Trage besluiten' typt 'besluiten' steeds trager en is als laatste klaar. 'Koers niet scherp' zoekt scherpte.
 // Zonder JavaScript staan de blokken netjes op een rij en werken de links gewoon.
 (function () {
   var PP = window.PP, M = window.Matter, arena = document.querySelector('.arena');
@@ -8,7 +8,7 @@
   var bl = [].slice.call(arena.querySelectorAll('.blok')), knop = document.getElementById('orde');
   var motor, lijf = [], bw, bh, B, H, orde = false, sleep = null, net = false, zicht = true, loopt = false, rest = 0, vorige = 0, stilte = 0, sinds = 0, klokken = [], omhoog = null, begonnen = false;
   // wanneer elk blok zijn nieuwe woord krijgt, in milliseconden na de klik
-  var WANNEER = { strategie: 450, coaching: 2700, facilitatie: 2350, realisatie: 1500 };
+  var WANNEER = { strategie: 450, coaching: 600, facilitatie: 2300, realisatie: 1100 };
   arena.classList.add('los');
   knop.hidden = false;
 
@@ -33,9 +33,16 @@
     pauzes.forEach(function (p) { wacht += p; klokken.push(setTimeout(function () { n++; toon(); }, wacht)); });
     klokken.push(setTimeout(function () { streep.remove(); }, wacht + 1100));
   }
-  function typTraag(wacht) { typ(traag.dataset.voor, 9, wacht, [300, 420, 600, 820, 1050, 1300]); }
+  function typTraag(wacht) { typ(traag.dataset.voor, 6, wacht, [200, 220, 260, 320, 400, 520, 680, 880, 1100]); }
   // de vervaging zit alleen op het woord; het blok zelf krijgt een zachte rand
   function maakVaag() { var s = document.createElement('span'); s.className = 'zoek'; s.textContent = vaag.dataset.voor; vaag.textContent = ''; vaag.appendChild(s); vaag.classList.add('vaag'); }
+  // het gemaakte blok komt in een keer over de scherven heen: woord en vlak tegelijk
+  function maakHeel() {
+    var h = document.createElement('span'); h.className = 'heel'; h.setAttribute('aria-hidden', 'true'); h.textContent = kapot.dataset.na;
+    kapot.querySelector('.lees').textContent = kapot.dataset.na; kapot.appendChild(h); kapot.classList.remove('kapot');
+  }
+  var stug = arena.querySelector('[data-d=facilitatie]');
+  stug.classList.add('stuipt');
   woord(kapot, kapot.dataset.voor);
   maakVaag();
   kapot.classList.add('kapot');
@@ -43,8 +50,7 @@
 
   function zet() {
     lijf.forEach(function (f, i) {
-      var t = orde && f.tril || 0;
-      bl[i].style.transform = 'translate(' + (f.position.x - bw / 2 + t * 5) + 'px,' + (f.position.y - bh / 2 - Math.abs(t) * 9) + 'px) rotate(' + (f.angle + t * .075) + 'rad)';
+      bl[i].style.transform = 'translate(' + (f.position.x - bw / 2) + 'px,' + (f.position.y - bh / 2) + 'px) rotate(' + f.angle + 'rad)';
     });
   }
   function bouw() {
@@ -83,11 +89,6 @@
       var d = doel(i), k = .13;
       M.Body.setPosition(f, { x: f.position.x + (d.x - f.position.x) * k, y: f.position.y + (d.y - f.position.y) * k });
       M.Body.setAngle(f, Math.atan2(Math.sin(f.angle), Math.cos(f.angle)) * (1 - k));
-      f.tril = 0;
-      if (bl[i].dataset.d === 'facilitatie') [[800, 340, 1], [1320, 260, .7], [1800, 420, 1.25]].forEach(function (s) {
-        var t = (nu - s[0]) / s[1];
-        if (t > 0 && t < 1) f.tril = Math.sin(t * Math.PI) * Math.sin(nu * .058) * s[2];
-      });
     });
   }
   function loop(t) {
@@ -111,19 +112,17 @@
     function later(f, ms) { if (PP.stil()) f(); else klokken.push(setTimeout(f, ms)); }
     bl.forEach(function (b) {
       b.classList.remove('om');
-      if (b === traag) {
-        if (!orde) { typTraag(1900); return; }
-        woord(b, b.dataset.voor);
-        later(function () { typ(b.dataset.na, 6, 0, [120, 160, 220, 300, 400, 520, 660]); b.classList.add('om'); }, WANNEER.coaching);
-        return;
-      }
+      if (b === traag && !orde) { typTraag(1900); return; }
       if (b === vaag) {
         if (!orde) { maakVaag(); return; }
         later(function () { b.classList.remove('vaag'); }, 200);
       }
+      if (b === kapot && orde) { later(maakHeel, WANNEER.realisatie); return; }
       later(function () { woord(b, orde ? b.dataset.na : b.dataset.voor); b.classList.add('om'); }, orde ? WANNEER[b.dataset.d] : 0);
     });
-    later(function () { kapot.classList.toggle('kapot', !orde); }, orde ? 950 : 0);
+    kapot.classList.toggle('kapot', !orde || !PP.stil());
+    stug.classList.toggle('stuipt', !orde); stug.classList.toggle('stuipt-na', orde);
+    later(function () { stug.classList.remove('stuipt-na'); }, WANNEER.facilitatie);
     if (PP.stil()) { bouw(); return; }
     omhoog = orde ? null : lijf.map(function (f) { return { x: f.position.x, y: f.position.y, a: f.angle }; });
     lijf.forEach(function (f) { M.Body.setStatic(f, true); });
