@@ -7,6 +7,10 @@ Bron van de website van Pulse & Pixel. Statische site, gebouwd met `build.py` en
 - `src/`: de teksten per pagina (HTML-fragmenten)
 - `build.py`: header, footer, paginatitels en de complete pagina Diensten (staat daar als data)
 - `site/assets/`: opmaak (`css/style.css`), foto's, lettertypen en kleine scripts (`js/`)
+  - `blokken.js`: de vallende blokken op Home (met `matter.min.js`, de rekenmachine voor het vallen)
+  - `diensten.js`: de kaarten op Diensten die opengaan
+  - `knoop.js`: de knoop op Contact die loskomt als je het formulier invult
+  - `pixels.js`: de pixels op Diensten en de overgangen tussen de pagina's
 - `site/_redirects` en `site/_headers`: doorverwijzingen en beveiliging
 - `netlify.toml`: vertelt Netlify hoe de site gebouwd wordt
 

@@ -41,21 +41,25 @@ ICONS = {
 }
 SERVICES = [
  dict(id="strategie", name="Strategie", color="#D80130", fg="#ffffff", sub="Als de richting niet scherp is", ask="Bespreek je strategische vraag",
+  voor="Koers niet scherp", na="Heldere koers", kort="Een koers die klopt voor je klanten én je medewerkers.",
   intro="Strategie begint bij mensen: je klanten, je medewerkers en wat jullie samen willen bereiken. Geen dik rapport dat in de la verdwijnt, maar slimme keuzes en een koers die je team herkent en kan uitvoeren. Technologie is daarbij een middel, nooit het doel.",
   recog=["Je markt verandert snel, maar de richting is niet scherp.","Visie, processen en klantbeleving sluiten niet aan.","Veel losse initiatieven, maar weinig samenhang."],
   steps=[("Essentie","We starten bij jullie waarden, cultuur en ambitie, en bij wat klanten en medewerkers echt nodig hebben."),("Analyse","We kijken scherp naar wat werkt en wat niet: oorzaken in plaats van symptomen."),("Samen kiezen","Met het team aan tafel maken we keuzes: schrappen wat niet bijdraagt, versterken wat werkt."),("Vertalen naar actie","De koers wordt een concreet plan met haalbare stappen. Waar nodig blijf ik betrokken bij de uitvoering.")],
   results=["Een heldere koers en positionering","Een verhaal dat team en klanten begrijpen","Concrete stappen, klaar om uit te voeren"]),
  dict(id="coaching", name="Coaching", color="#8A4A78", fg="#ffffff", sub="Als je als leider vooral op wilskracht draait", ask="Bespreek je coachvraag",
+  voor="Trage besluiten", na="Betere keuzes", kort="Voor leiders in tijden van verandering.",
   intro="Coaching voor leiders in tijden van verandering en hoge verwachtingen. Eerlijk en confronterend waar nodig, altijd constructief. Leiderschap zie ik niet als functie, maar als gedrag dat van binnenuit mag groeien.",
   recog=["Communicatie hapert en besluiten gaan te traag.","De uitvoering blijft achter bij de verwachtingen.","Je draait op wilskracht, zonder ruimte voor reflectie."],
   steps=[("Intake","Eén-op-één, vertrouwelijk en face-to-face. We maken je vraag helder en bepalen wat je wilt bereiken."),("Reflectie","Ik houd je een spiegel voor: waar sta je en wat houdt je tegen?"),("Richting","Je kiest wat bij jou past en wat werkt voor je team en je klanten."),("Plan","We sluiten af met een realistisch plan en concrete vervolgstappen.")],
   results=["Meer zelfinzicht en overzicht","Keuzes die bij jou passen","Leiderschap dat rust uitstraalt"]),
  dict(id="facilitatie", name="Facilitatie", color="#5E8FB0", fg="#111111", sub="Als verandering weerstand oproept", ask="Bespreek een sessie of training",
+  voor="Weerstand", na="Draagvlak", kort="Workshops, sessies en trainingen die teams in beweging brengen.",
   intro="Innovatie werkt pas als medewerkers de verandering begrijpen en erachter staan. Daarom train ik teams en begeleid ik de sessies waarin het echte gesprek gevoerd wordt: interactief, op maat en het liefst op locatie.",
   recog=["Verandering wordt opgelegd en roept weerstand op.","Afdelingen spreken elk hun eigen taal en praten langs elkaar heen.","Sessies leveren veel gepraat op, maar weinig afspraken."],
   steps=[("Voorbereiden","We bepalen samen het doel, de deelnemers en de vorm: training, workshop, strategiesessie of heidag."),("Faciliteren","Een heldere structuur waarin iedereen aan het woord komt, ook de stillere stemmen."),("Verdiepen","Trainingen over leiderschap bij innovatie, verandering begeleiden, klantgerichtheid en gezond omgaan met nieuwe technologie."),("Vastleggen","Elke sessie eindigt met concrete afspraken en een duidelijke vervolgstap.")],
   results=["Een gedeelde taal over innovatie","Draagvlak in plaats van weerstand","Afspraken waar het team achter staat"]),
  dict(id="realisatie", name="Realisatie", color="#07BCD4", fg="#111111", sub="Als er plannen liggen, maar de uitvoering stokt", ask="Bespreek je project",
+  voor="Uitvoering stokt", na="Werk dat af is", kort="Ik zorg dat het werk echt wordt afgemaakt.",
   intro="Ik help plannen omzetten in resultaten die blijven. Daarvoor verbind ik de visie met de dagelijkse praktijk, met oog voor de mensen die het moeten doen.",
   recog=["Er liggen ambitieuze plannen, maar de uitvoering stokt.","Verandering loopt vertraging op en niemand trekt de kar.","Een nieuw systeem moet landen bij alle betrokkenen."],
   steps=[("Rol kiezen","We spreken af wat er nodig is: een projectleider, implementatiepartner, interim-manager of verandermanager. Voor één project, tijdelijk of langdurig."),("Implementeren","Ik voer systemen en technologie in en verbeter klantprocessen, met Lean als gereedschap."),("Meenemen","Medewerkers en klanten blijven in beeld, zodat cultuur en gedrag meebewegen."),("Borgen","Ik zorg voor een heldere overdracht, zodat het resultaat blijft staan als ik weer weg ben.")],
@@ -63,17 +67,22 @@ SERVICES = [
 ]
 CHECK = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="{c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5l3.5 3.5 7.5-8"></path></svg>'
 
+# De vier gekleurde blokken: op home door elkaar, op Diensten als kaart
+def blok(s, tekst, href, extra=""):
+    return f'<a class="blok" href="{href}#{s["id"]}" data-d="{s["id"]}" {extra}style="background: {s["color"]}; color: {s["fg"]}">{tekst}</a>'
+
+def blokken():
+    return "\n".join(blok(s, s["voor"], "/diensten/", f'data-voor="{s["voor"]}" data-na="{s["na"]}" draggable="false" ') for s in SERVICES)
+
 def diensten():
-    route_svg = '<svg aria-hidden="true" viewBox="0 0 1136 40"><defs><linearGradient id="ppRouteGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1136" y2="0"><stop offset="0.02" stop-color="#D80130"></stop><stop offset="0.27" stop-color="#8A4A78"></stop><stop offset="0.53" stop-color="#5E8FB0"></stop><stop offset="0.78" stop-color="#07BCD4"></stop></linearGradient></defs><path d="M20 20 H132 L140 16 L146 20 H154 L160 24 L168 4 L176 23 L181 18 H190 L200 14 L208 20 H422 L430 16 L436 20 H444 L450 24 L458 4 L466 23 L471 18 H480 L490 14 L498 20 H712 L720 16 L726 20 H734 L740 24 L748 4 L756 23 L761 18 H770 L780 14 L788 20 H906" fill="none" stroke="url(#ppRouteGrad)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><g fill="#07BCD4"><rect x="920" y="15" width="10" height="10"></rect><rect x="944" y="10" width="9" height="9"></rect><rect x="970" y="16" width="8" height="8"></rect><rect x="998" y="6" width="7" height="7"></rect><rect x="1028" y="12" width="6" height="6"></rect><rect x="1060" y="2" width="5" height="5"></rect><rect x="1094" y="8" width="5" height="5"></rect><rect x="1126" y="0" width="4" height="4"></rect></g></svg>'
-    nodes = "\n".join(f'<a href="#{s["id"]}"><span class="num" aria-hidden="true" style="background: {s["color"]}; color: {s["fg"]}">{i}</span><strong>{s["name"]}</strong><span>{s["sub"]}</span></a>' for i, s in enumerate(SERVICES, 1))
-    out = [f'''<section class="wrap pt-top pb-s">
+    kaarten = "\n".join("<li>" + blok(s, f'<strong>{s["name"]}</strong><span>{s["kort"]}</span><span class="na">{s["na"]}</span>', "") + "</li>" for s in SERVICES)
+    out = [f'''<section class="wrap pt-top pb-l kies" id="kies">
 <h1>Van richting bepalen tot het werk afmaken.</h1>
 <p class="lead mb-l">Een plan zonder uitvoering blijft papier. Uitvoering zonder plan is rennen zonder richting. Daarom help ik met allebei: los inzetbaar of als één traject, altijd met het team erbij.</p>
-<h2 class="kicker" id="kies">Waar herken je jezelf in?</h2>
-<nav aria-labelledby="kies" class="route">
-{route_svg}
-{nodes}
-</nav>
+<h2 class="kicker">Kies een dienst</h2>
+<ul class="kaarten" role="list">
+{kaarten}
+</ul>
 </section>''']
     for s in SERVICES:
         c = s["color"]
@@ -83,16 +92,22 @@ def diensten():
             line = f'<i aria-hidden="true" style="background: {c}"></i>' if i < 4 else ""
             steps.append(f'<li><div aria-hidden="true"><span class="num" style="background: {c}; color: {s["fg"]}">{i}</span>{line}</div><strong>{t}</strong><span>{d}</span></li>')
         res = "\n".join(f'<li>{CHECK.format(c=c)}{r}</li>' for r in s["results"])
-        out.append(f'''<section class="wrap pb-xs" id="{s["id"]}">
-<article class="svc" aria-labelledby="{s["id"]}-titel">
+        ander = "\n".join(blok(o, o["voor"], "") for o in SERVICES if o is not s)
+        out.append(f'''<section class="wrap pb-l dienst" id="{s["id"]}" aria-labelledby="{s["id"]}-titel">
+<p class="terug"><a class="more-link" href="#kies"><span aria-hidden="true">←</span> Alle diensten</a></p>
+<div class="blok groot" data-d="{s["id"]}" style="background: {c}; color: {s["fg"]}">
+<h2 id="{s["id"]}-titel"><span>{s["name"]}</span> {s["na"]}.</h2>
+<p>{s["sub"]}.</p>
+</div>
+<div class="svc">
 <div class="svc-head">
 <div class="svc-intro">
-<div class="svc-title"><div class="icon-tile"><svg aria-hidden="true" width="48" height="48" viewBox="0 0 56 56" fill="none" stroke="{c}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">{ICONS[s["id"]]}</svg></div><h2 id="{s["id"]}-titel">{s["name"]}</h2></div>
 <p>{s["intro"]}</p>
-</div>
 <div class="recog"><h3 class="kicker">Herken je dit?</h3><ul role="list">
 {recog}
 </ul></div>
+</div>
+<div class="podium" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="{c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{ICONS[s["id"]]}</svg></div>
 </div>
 <div><h3 class="kicker">Zo pakken we het aan</h3><ol class="steps" role="list">
 {chr(10).join(steps)}
@@ -100,8 +115,11 @@ def diensten():
 <div class="results"><div><h3 class="kicker">Dit levert het op</h3><ul role="list">
 {res}
 </ul></div>
-<a href="/contact/?over={s["id"]}#bericht" class="btn btn-secondary">{s["ask"]}</a></div>
-</article>
+<a href="/contact/?over={s["id"]}#bericht" class="btn btn-primary">{s["ask"]}</a></div>
+</div>
+<div class="ander"><h3>Of herken je dit?</h3>
+{ander}
+<a class="more-link" href="#kies">Alle diensten</a></div>
 </section>''')
     out.append('''<section class="wrap pb-l">
 <figure class="card proof">
@@ -111,13 +129,13 @@ def diensten():
 </figure>
 </section>''')
     out.append(cta("Benieuwd welke aanpak past?", "Je hoeft nog niet te kiezen. Vertel me wat er speelt, dan bekijken we in een gratis gesprek wat er nodig is.", foto=True))
-    out.append('<script src="/assets/js/diensten.js"></script>')
+    out.append('<script src="/assets/js/pixels.js"></script>\n<script src="/assets/js/diensten.js"></script>')
     return "\n\n".join(out)
 
 NAV = [("/", "Home"), ("/diensten/", "Diensten"), ("/over-remon/", "Over Rémon"), ("/contact/", "Contact")]
 
 def fill(s):
-    s = s.replace("%%PIXELS%%", PIXELS)
+    s = s.replace("%%PIXELS%%", PIXELS).replace("%%BLOKKEN%%", blokken())
     return re.sub(r"%%CTA0?:(.*?)\|(.*?)%%", lambda m: cta(m.group(1), m.group(2)), s)
 
 def read(n): return fill(open(os.path.join(SRC, n), encoding="utf-8").read())
