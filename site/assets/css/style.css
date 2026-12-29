@@ -135,10 +135,10 @@ h1{margin:0 0 24px;font-size:72px;line-height:1;font-weight:500;letter-spacing:-
 
 /* over */
 .quals .card{padding:36px;gap:20px}.quals .label{margin:0}
-.quals ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:16px}
+.quals ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:20px}.quals li + li{padding-top:20px;border-top:1px solid #E3E6E9}
 .quals li{display:flex;flex-direction:column;gap:2px}
-.quals strong{font-weight:500;font-size:19px}
-.quals .ben{margin-top:4px;color:#3D4247}
+.quals strong{font-weight:500;font-size:19px;line-height:1.35}
+.quals .ben{margin-top:4px;color:#3D4247;text-wrap:pretty}
 .exp{margin:0;padding:0;list-style:none;border-top:1px solid #E3E6E9}
 .exp li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 56px;padding:28px 0;border-bottom:1px solid #E3E6E9}
 .exp h3{margin:0 0 4px;font-size:24px;line-height:1.3;font-weight:500}
@@ -238,6 +238,7 @@ h1{margin:0 0 24px;font-size:72px;line-height:1;font-weight:500;letter-spacing:-
   .strip p{font-size:18px}.testimonial blockquote{font-size:18px}
 }
 @media (min-width:761px) and (max-width:1000px){
+  .quals ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}.quals li + li{padding-top:0;border-top:0}
   .nav{gap:22px;margin-right:4px}.hero .btns{gap:10px}.hero .btn{padding-left:22px;padding-right:22px}
   .quote-block{padding:44px 40px;gap:36px}.portrait{flex:0 0 200px}
   .site-footer .logo{height:72px}.site-footer .col.muted{flex-basis:100%;flex-direction:row;gap:24px}
