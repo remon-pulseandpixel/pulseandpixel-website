@@ -29,7 +29,8 @@ a{color:#B0012A}a:hover{color:#7d001d}
 .btns{display:flex;flex-wrap:wrap;gap:16px;align-items:center}.btns-mid{justify-content:center;margin-top:8px}
 .head-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px}
 .pulse{display:block;width:100%;height:auto;overflow:visible}
-.more-link{font-size:17px;font-weight:500;text-decoration:none}.nowrap{white-space:nowrap}
+.more-link{display:inline-block;margin:-10px 0;padding:10px 0;font-size:17px;font-weight:500;text-decoration:none}.more-link:hover{text-decoration:underline;text-underline-offset:5px}
+.hero-call a{display:inline-block;margin:-10px 0;padding:10px 0}.nowrap{white-space:nowrap}
 
 /* type */
 .eyebrow{margin:0 0 20px;font-size:15px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#B0012A}
@@ -175,7 +176,7 @@ h1{margin:0 0 24px;font-size:72px;line-height:1;font-weight:500;letter-spacing:-
 .form input:focus,.form textarea:focus{outline:2px solid #00788A;outline-offset:1px;border-color:#00788A}
 .form textarea{resize:vertical}
 .form label.check{flex-direction:row;gap:12px;align-items:flex-start;font-size:15px;color:#4A5056}
-.form label.check input{width:20px;height:20px;margin-top:2px;accent-color:#D80130;flex:none}
+.form label.check input{width:24px;height:24px;margin:0;accent-color:#D80130;flex:none}
 .form .fout{margin:-12px 0 0;font-size:15px;font-weight:500;color:#B0012A}
 .form .row .fout{margin-top:8px}
 .form [aria-invalid=true]:not([type=checkbox]){border-color:#B0012A;box-shadow:0 0 0 1px #B0012A}

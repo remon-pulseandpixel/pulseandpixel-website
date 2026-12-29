@@ -65,7 +65,7 @@ CHECK = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill
 
 def diensten():
     route_svg = '<svg aria-hidden="true" viewBox="0 0 1136 40"><defs><linearGradient id="ppRouteGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1136" y2="0"><stop offset="0.02" stop-color="#D80130"></stop><stop offset="0.27" stop-color="#8A4A78"></stop><stop offset="0.53" stop-color="#5E8FB0"></stop><stop offset="0.78" stop-color="#07BCD4"></stop></linearGradient></defs><path d="M20 20 H132 L140 16 L146 20 H154 L160 24 L168 4 L176 23 L181 18 H190 L200 14 L208 20 H422 L430 16 L436 20 H444 L450 24 L458 4 L466 23 L471 18 H480 L490 14 L498 20 H712 L720 16 L726 20 H734 L740 24 L748 4 L756 23 L761 18 H770 L780 14 L788 20 H906" fill="none" stroke="url(#ppRouteGrad)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><g fill="#07BCD4"><rect x="920" y="15" width="10" height="10"></rect><rect x="944" y="10" width="9" height="9"></rect><rect x="970" y="16" width="8" height="8"></rect><rect x="998" y="6" width="7" height="7"></rect><rect x="1028" y="12" width="6" height="6"></rect><rect x="1060" y="2" width="5" height="5"></rect><rect x="1094" y="8" width="5" height="5"></rect><rect x="1126" y="0" width="4" height="4"></rect></g></svg>'
-    nodes = "\n".join(f'<a href="#{s["id"]}"><span class="num" style="background: {s["color"]}; color: {s["fg"]}">{i}</span><strong>{s["name"]}</strong><span>{s["sub"]}</span></a>' for i, s in enumerate(SERVICES, 1))
+    nodes = "\n".join(f'<a href="#{s["id"]}"><span class="num" aria-hidden="true" style="background: {s["color"]}; color: {s["fg"]}">{i}</span><strong>{s["name"]}</strong><span>{s["sub"]}</span></a>' for i, s in enumerate(SERVICES, 1))
     out = [f'''<section class="wrap pt-top pb-s">
 <h1>Van richting bepalen tot het werk afmaken.</h1>
 <p class="lead mb-l">Een plan zonder uitvoering blijft papier. Uitvoering zonder plan is rennen zonder richting. Daarom help ik met allebei: los inzetbaar of als één traject, altijd met het team erbij.</p>
@@ -81,13 +81,13 @@ def diensten():
         steps = []
         for i, (t, d) in enumerate(s["steps"], 1):
             line = f'<i aria-hidden="true" style="background: {c}"></i>' if i < 4 else ""
-            steps.append(f'<li><div><span class="num" style="background: {c}; color: {s["fg"]}">{i}</span>{line}</div><strong>{t}</strong><span>{d}</span></li>')
+            steps.append(f'<li><div aria-hidden="true"><span class="num" style="background: {c}; color: {s["fg"]}">{i}</span>{line}</div><strong>{t}</strong><span>{d}</span></li>')
         res = "\n".join(f'<li>{CHECK.format(c=c)}{r}</li>' for r in s["results"])
         out.append(f'''<section class="wrap pb-xs" id="{s["id"]}">
-<article class="svc">
+<article class="svc" aria-labelledby="{s["id"]}-titel">
 <div class="svc-head">
 <div class="svc-intro">
-<div class="svc-title"><div class="icon-tile"><svg aria-hidden="true" width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="{c}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">{ICONS[s["id"]]}</svg></div><h2>{s["name"]}</h2></div>
+<div class="svc-title"><div class="icon-tile"><svg aria-hidden="true" width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="{c}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">{ICONS[s["id"]]}</svg></div><h2 id="{s["id"]}-titel">{s["name"]}</h2></div>
 <p>{s["intro"]}</p>
 </div>
 <div class="recog"><h3 class="kicker">Herken je dit?</h3><ul role="list">
