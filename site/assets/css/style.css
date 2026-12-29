@@ -105,7 +105,7 @@ h1{margin:0 0 24px;font-size:72px;line-height:1;font-weight:500;letter-spacing:-
 .arena.los .blok[data-d=strategie]{transition:box-shadow .5s}.arena.los .vaag{box-shadow:0 0 9px 2px rgba(216,1,48,.6)}
 .zoek{transition:filter .5s}.vaag .zoek{filter:blur(1.5px);animation:ppzoek 5s ease-in-out}.vaag:hover .zoek,.vaag:focus-visible .zoek,.arena .blok:not(.vaag) .zoek{filter:none;animation:none}
 @keyframes ppzoek{0%{filter:blur(3.5px)}18%{filter:blur(.4px)}36%{filter:blur(3px)}55%{filter:blur(.8px)}75%{filter:blur(2.4px)}100%{filter:blur(1.5px)}}
-/* het kapotte blok: drie scherven die bij 'Breng orde' in een keer weer heel worden */
+/* het kapotte blok: drie scherven die bij 'Breng op orde' in een keer weer heel worden */
 .scherf{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:4px 12px;border-radius:16px;background:#07BCD4;transition:transform .28s ease-out}
 .heel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:16px;background:#07BCD4;animation:ppheel .28s ease-out}@keyframes ppheel{0%{opacity:0}}
 /* 'Weerstand' stuiptrekt af en toe opzij, en nog een keer flink vlak voor het 'Draagvlak' wordt */

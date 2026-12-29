@@ -107,7 +107,7 @@
 
   knop.addEventListener('click', function () {
     orde = !orde;
-    knop.textContent = orde ? 'Gooi alles weer om' : 'Breng orde';
+    knop.textContent = orde ? 'Gooi alles weer om' : 'Breng op orde';
     klokken.forEach(clearTimeout); klokken = []; sinds = performance.now(); stilte = 0;
     function later(f, ms) { if (PP.stil()) f(); else klokken.push(setTimeout(f, ms)); }
     bl.forEach(function (b) {
