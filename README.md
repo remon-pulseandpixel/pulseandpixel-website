@@ -6,7 +6,7 @@ Bron van de website van Pulse & Pixel. Statische site, gebouwd met `build.py` en
 
 - `src/`: de teksten per pagina (HTML-fragmenten)
 - `build.py`: header, footer, paginatitels en de complete pagina Diensten (staat daar als data)
-- `site/assets/`: opmaak (`css/style.css`), foto's en lettertypen
+- `site/assets/`: opmaak (`css/style.css`), foto's, lettertypen en kleine scripts (`js/`)
 - `site/_redirects` en `site/_headers`: doorverwijzingen en beveiliging
 - `netlify.toml`: vertelt Netlify hoe de site gebouwd wordt
 
@@ -26,3 +26,4 @@ Lokaal bouwen en bekijken: `python3 build.py` en daarna `python3 -m http.server 
 - Openbaar is nodig voor de voorbeeldversies: het gratis pakket van Netlify bouwt bij een privérepository geen wijzigingen van Claude.
 - Geen cookies en geen tracking. Het enige externe script is Umami voor de bezoekcijfers (instelling in `build.py`, toegestaan in `site/_headers`). Verandert dit, pas dan ook de privacyverklaring aan.
 - Het contactformulier loopt via Netlify Forms. Houd de formuliernaam `contact` gelijk.
+- De knoppen op Diensten openen het formulier met `?over=<dienst>`. Het script `contact.js` zet dan alvast een eerste zin klaar. Voeg je een dienst toe, vul die daar ook aan.

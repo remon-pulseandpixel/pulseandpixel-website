@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Bouwt de statische Pulse & Pixel-site in ./site uit de fragmenten in ./src."""
-import os, re, html, datetime
+import os, re, html, json, datetime
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC, OUT = os.path.join(ROOT, "src"), os.path.join(ROOT, "site")
@@ -17,13 +17,16 @@ PIXELS = '''<div aria-hidden="true" class="pp-beat pixels">
 <span style="background: #D80130"></span><span></span><span></span>
 </div>'''
 
-def cta(title, text):
-    return f'''<section style="max-width: 1200px; margin: 0 auto; padding: 0 32px 104px">
-<div class="cta">
-<div class="avatar"><img src="/assets/img/remon-avatar.webp" srcset="/assets/img/remon-avatar-120.webp 120w, /assets/img/remon-avatar.webp 240w" sizes="104px" width="240" height="238" alt=""></div>
+def cta(title, text, foto=False):
+    avatar = '<div class="avatar"><img src="/assets/img/remon-avatar.webp" srcset="/assets/img/remon-avatar-120.webp 120w, /assets/img/remon-avatar.webp 240w" sizes="104px" width="240" height="238" loading="lazy" alt=""></div>' if foto else PIXELS.replace("pp-beat ", "")
+    return f'''<section class="wrap pb-l">
+<div class="cta cta-split">
+{avatar}
+<div class="cta-text">
 <h2>{title}</h2>
 <p>{text}</p>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 8px">
+</div>
+<div class="cta-actions">
 <a href="/contact/" class="btn btn-primary">Kennismaken</a>
 <a href="tel:+31615955884" class="btn btn-secondary">Bel 06 15 955 884</a>
 </div>
@@ -37,68 +40,77 @@ ICONS = {
  "realisatie": '<path d="M6 48h12V38h12V28h12V18"></path><path d="M42 18V6"></path><path d="M42 6h10l-3 4 3 4H42"></path>',
 }
 SERVICES = [
- dict(id="strategie", name="Strategie", color="#D80130", fg="#ffffff", sub="Richting bepalen", ask="Bespreek je strategische vraag",
+ dict(id="strategie", name="Strategie", color="#D80130", fg="#ffffff", sub="Als de richting niet scherp is", ask="Bespreek je strategische vraag",
   intro="Strategie begint bij mensen: je klanten, je medewerkers en wat jullie samen willen bereiken. Geen dik rapport dat in de la verdwijnt, maar slimme keuzes en een koers die je team herkent en kan uitvoeren. Technologie is daarbij een middel, nooit het doel.",
   recog=["Je markt verandert snel, maar de richting is niet scherp.","Visie, processen en klantbeleving sluiten niet aan.","Veel losse initiatieven, maar weinig samenhang."],
-  steps=[("Essentie","We starten bij jullie waarden, cultuur en ambitie, en bij wat klanten en medewerkers echt nodig hebben."),("Analyse","Scherp kijken naar wat werkt en wat niet: oorzaken in plaats van symptomen."),("Samen kiezen","Met het team aan tafel maken we keuzes: schrappen wat niet bijdraagt, versterken wat werkt."),("Vertalen naar actie","De koers wordt een concreet plan met haalbare stappen. Waar nodig blijf ik betrokken bij de uitvoering.")],
+  steps=[("Essentie","We starten bij jullie waarden, cultuur en ambitie, en bij wat klanten en medewerkers echt nodig hebben."),("Analyse","We kijken scherp naar wat werkt en wat niet: oorzaken in plaats van symptomen."),("Samen kiezen","Met het team aan tafel maken we keuzes: schrappen wat niet bijdraagt, versterken wat werkt."),("Vertalen naar actie","De koers wordt een concreet plan met haalbare stappen. Waar nodig blijf ik betrokken bij de uitvoering.")],
   results=["Een heldere koers en positionering","Een verhaal dat team en klanten begrijpen","Concrete stappen, klaar om uit te voeren"]),
- dict(id="coaching", name="Coaching", color="#8A4A78", fg="#ffffff", sub="Leiders laten groeien", ask="Maak kennis voor coaching",
+ dict(id="coaching", name="Coaching", color="#8A4A78", fg="#ffffff", sub="Als je als leider vooral op wilskracht draait", ask="Bespreek je coachvraag",
   intro="Coaching voor leiders in tijden van verandering en hoge verwachtingen. Eerlijk en confronterend waar nodig, altijd constructief. Leiderschap zie ik niet als functie, maar als gedrag dat van binnenuit mag groeien.",
   recog=["Communicatie hapert en besluiten gaan te traag.","De uitvoering blijft achter bij de verwachtingen.","Je draait op wilskracht, zonder ruimte voor reflectie."],
-  steps=[("Intake","Eén-op-één, vertrouwelijk en face-to-face. We maken je vraag helder en bepalen wat je wilt bereiken."),("Reflectie","Eerlijke gesprekken en heldere spiegels: waar sta je en wat houdt je tegen?"),("Richting","Je kiest wat bij jou past, met oog voor het effect op je team en je klanten."),("Plan","We sluiten af met een realistisch plan en concrete vervolgstappen.")],
+  steps=[("Intake","Eén-op-één, vertrouwelijk en face-to-face. We maken je vraag helder en bepalen wat je wilt bereiken."),("Reflectie","Ik houd je een spiegel voor: waar sta je en wat houdt je tegen?"),("Richting","Je kiest wat bij jou past en wat werkt voor je team en je klanten."),("Plan","We sluiten af met een realistisch plan en concrete vervolgstappen.")],
   results=["Meer zelfinzicht en overzicht","Keuzes die bij jou passen","Leiderschap dat rust uitstraalt"]),
- dict(id="facilitatie", name="Facilitatie", color="#5E8FB0", fg="#111111", sub="Teams meenemen", ask="Bespreek een sessie of training",
+ dict(id="facilitatie", name="Facilitatie", color="#5E8FB0", fg="#111111", sub="Als verandering weerstand oproept", ask="Bespreek een sessie of training",
   intro="Innovatie werkt pas als medewerkers de verandering begrijpen en erachter staan. Daarom train ik teams en begeleid ik de sessies waarin het echte gesprek gevoerd wordt: interactief, op maat en het liefst op locatie.",
   recog=["Verandering wordt opgelegd en roept weerstand op.","Afdelingen spreken elk hun eigen taal en praten langs elkaar heen.","Sessies leveren veel gepraat op, maar weinig afspraken."],
-  steps=[("Voorbereiden","We bepalen samen het doel, de deelnemers en de vorm: training, workshop, strategiesessie of heidag."),("Faciliteren","Een heldere structuur waarin iedereen aan het woord komt, ook de stillere stemmen."),("Verdiepen","Trainingen over leiderschap bij innovatie, verandering begeleiden, klantgerichtheid en gezonde adoptie van technologie."),("Vastleggen","Elke sessie eindigt met concrete afspraken en een duidelijke vervolgstap.")],
+  steps=[("Voorbereiden","We bepalen samen het doel, de deelnemers en de vorm: training, workshop, strategiesessie of heidag."),("Faciliteren","Een heldere structuur waarin iedereen aan het woord komt, ook de stillere stemmen."),("Verdiepen","Trainingen over leiderschap bij innovatie, verandering begeleiden, klantgerichtheid en gezond omgaan met nieuwe technologie."),("Vastleggen","Elke sessie eindigt met concrete afspraken en een duidelijke vervolgstap.")],
   results=["Een gedeelde taal over innovatie","Draagvlak in plaats van weerstand","Afspraken waar het team achter staat"]),
- dict(id="realisatie", name="Realisatie", color="#07BCD4", fg="#111111", sub="Het werk afmaken", ask="Bespreek je project",
-  intro="Ik help plannen omzetten in blijvende resultaten: als brug tussen visie en de dagelijkse praktijk, met mensen als middelpunt van de verandering.",
+ dict(id="realisatie", name="Realisatie", color="#07BCD4", fg="#111111", sub="Als er plannen liggen, maar de uitvoering stokt", ask="Bespreek je project",
+  intro="Ik help plannen omzetten in resultaten die blijven. Daarvoor verbind ik de visie met de dagelijkse praktijk, met oog voor de mensen die het moeten doen.",
   recog=["Er liggen ambitieuze plannen, maar de uitvoering stokt.","Verandering loopt vertraging op en niemand trekt de kar.","Een nieuw systeem moet landen bij alle betrokkenen."],
-  steps=[("Rol kiezen","Projectleider, implementatiepartner of interim-/verandermanager. Langdurig, per project of tijdelijk."),("Implementeren","Systemen en technologie invoeren en klantprocessen verbeteren, met Lean als gereedschap."),("Meenemen","Medewerkers en klanten blijven in beeld, zodat cultuur en gedrag meebewegen."),("Borgen","Een heldere overdracht, zodat het resultaat blijft staan als ik weer weg ben.")],
-  results=["Plannen die echt worden uitgevoerd","Verandering die landt bij mensen","Een geborgd resultaat"]),
+  steps=[("Rol kiezen","We spreken af wat er nodig is: een projectleider, implementatiepartner, interim-manager of verandermanager. Voor één project, tijdelijk of langdurig."),("Implementeren","Ik voer systemen en technologie in en verbeter klantprocessen, met Lean als gereedschap."),("Meenemen","Medewerkers en klanten blijven in beeld, zodat cultuur en gedrag meebewegen."),("Borgen","Ik zorg voor een heldere overdracht, zodat het resultaat blijft staan als ik weer weg ben.")],
+  results=["Plannen die echt worden uitgevoerd","Verandering die landt bij mensen","Een resultaat dat blijft staan"]),
 ]
 CHECK = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="{c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5l3.5 3.5 7.5-8"></path></svg>'
 
 def diensten():
     route_svg = '<svg aria-hidden="true" viewBox="0 0 1136 40"><defs><linearGradient id="ppRouteGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1136" y2="0"><stop offset="0.02" stop-color="#D80130"></stop><stop offset="0.27" stop-color="#8A4A78"></stop><stop offset="0.53" stop-color="#5E8FB0"></stop><stop offset="0.78" stop-color="#07BCD4"></stop></linearGradient></defs><path d="M20 20 H132 L140 16 L146 20 H154 L160 24 L168 4 L176 23 L181 18 H190 L200 14 L208 20 H422 L430 16 L436 20 H444 L450 24 L458 4 L466 23 L471 18 H480 L490 14 L498 20 H712 L720 16 L726 20 H734 L740 24 L748 4 L756 23 L761 18 H770 L780 14 L788 20 H906" fill="none" stroke="url(#ppRouteGrad)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><g fill="#07BCD4"><rect x="920" y="15" width="10" height="10"></rect><rect x="944" y="10" width="9" height="9"></rect><rect x="970" y="16" width="8" height="8"></rect><rect x="998" y="6" width="7" height="7"></rect><rect x="1028" y="12" width="6" height="6"></rect><rect x="1060" y="2" width="5" height="5"></rect><rect x="1094" y="8" width="5" height="5"></rect><rect x="1126" y="0" width="4" height="4"></rect></g></svg>'
-    nodes = "\n".join(f'<a href="#{s["id"]}"><span class="num" style="background: {s["color"]}; color: {s["fg"]}">{i}</span><strong>{s["name"]}</strong><span>{s["sub"]}</span></a>' for i, s in enumerate(SERVICES, 1))
-    out = [f'''<section style="max-width: 1200px; margin: 0 auto; padding: 88px 32px 56px">
-<h1 style="margin: 0 0 24px; line-height: 1.0; font-weight: 500; letter-spacing: -0.03em; max-width: 900px">Van richting bepalen tot het werk afmaken.</h1>
-<p style="margin: 0 0 40px; font-size: 20px; color: #3D4247; max-width: 640px">Een plan zonder uitvoering blijft papier. Uitvoering zonder plan is rennen zonder richting. Daarom help ik met allebei: los inzetbaar of als één traject, altijd met het team erbij.</p>
-<nav aria-label="Van plan tot resultaat" class="route">
+    nodes = "\n".join(f'<a href="#{s["id"]}"><span class="num" aria-hidden="true" style="background: {s["color"]}; color: {s["fg"]}">{i}</span><strong>{s["name"]}</strong><span>{s["sub"]}</span></a>' for i, s in enumerate(SERVICES, 1))
+    out = [f'''<section class="wrap pt-top pb-s">
+<h1>Van richting bepalen tot het werk afmaken.</h1>
+<p class="lead mb-l">Een plan zonder uitvoering blijft papier. Uitvoering zonder plan is rennen zonder richting. Daarom help ik met allebei: los inzetbaar of als één traject, altijd met het team erbij.</p>
+<h2 class="kicker" id="kies">Waar herken je jezelf in?</h2>
+<nav aria-labelledby="kies" class="route">
 {route_svg}
 {nodes}
 </nav>
 </section>''']
     for s in SERVICES:
         c = s["color"]
-        recog = "\n".join(f'<div><i aria-hidden="true" style="background: {c}"></i><span>{t}</span></div>' for t in s["recog"])
+        recog = "\n".join(f'<li><i aria-hidden="true" style="background: {c}"></i><span>{t}</span></li>' for t in s["recog"])
         steps = []
         for i, (t, d) in enumerate(s["steps"], 1):
             line = f'<i aria-hidden="true" style="background: {c}"></i>' if i < 4 else ""
-            steps.append(f'<li><div><span class="num" style="background: {c}; color: {s["fg"]}">{i}</span>{line}</div><strong>{t}</strong><span>{d}</span></li>')
+            steps.append(f'<li><div aria-hidden="true"><span class="num" style="background: {c}; color: {s["fg"]}">{i}</span>{line}</div><strong>{t}</strong><span>{d}</span></li>')
         res = "\n".join(f'<li>{CHECK.format(c=c)}{r}</li>' for r in s["results"])
-        out.append(f'''<section id="{s["id"]}" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 24px">
-<article class="svc">
+        out.append(f'''<section class="wrap pb-xs" id="{s["id"]}">
+<article class="svc" aria-labelledby="{s["id"]}-titel">
 <div class="svc-head">
-<div class="svc-title"><div class="icon-tile"><svg aria-hidden="true" width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="{c}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">{ICONS[s["id"]]}</svg></div><h2>{s["name"]}</h2></div>
+<div class="svc-intro">
+<div class="svc-title"><div class="icon-tile"><svg aria-hidden="true" width="48" height="48" viewBox="0 0 56 56" fill="none" stroke="{c}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">{ICONS[s["id"]]}</svg></div><h2 id="{s["id"]}-titel">{s["name"]}</h2></div>
 <p>{s["intro"]}</p>
 </div>
-<div><h3 class="kicker">Herken je dit?</h3><div class="recog">
+<div class="recog"><h3 class="kicker">Herken je dit?</h3><ul role="list">
 {recog}
-</div></div>
-<div><h3 class="kicker">Zo pakken we het aan</h3><ol class="steps">
+</ul></div>
+</div>
+<div><h3 class="kicker">Zo pakken we het aan</h3><ol class="steps" role="list">
 {chr(10).join(steps)}
 </ol></div>
-<div class="results"><h3 class="kicker" style="margin: 0">Dit levert het op</h3><ul>
+<div class="results"><div><h3 class="kicker">Dit levert het op</h3><ul role="list">
 {res}
 </ul></div>
-<p class="svc-contact"><a href="/contact/">{s["ask"]}</a></p>
+<a href="/contact/?over={s["id"]}#bericht" class="btn btn-secondary">{s["ask"]}</a></div>
 </article>
 </section>''')
-    out.append('<div style="height: 52px"></div>')
-    out.append(cta("Benieuwd welke aanpak past?", "Vertel waar je staat en waar je naartoe wilt. In een gratis kennismaking kijken we samen wat er nodig is."))
+    out.append('''<section class="wrap pb-l">
+<figure class="card proof">
+<svg aria-hidden="true" viewBox="0 0 300 24"><path d="M0 20 H40 L48 17 L54 20 H64 L70 23 L78 3 L86 22 L91 18 H102 L112 15 L120 20 H300" fill="none" stroke="#D80130" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path></svg>
+<blockquote>“Rémon combineert strategisch inzicht met een hands-on mentaliteit, waardoor we in korte tijd grote stappen konden zetten.”</blockquote>
+<figcaption><strong>Peter van de Kraats</strong><br>Eigenaar, SpareParts Watches</figcaption>
+</figure>
+</section>''')
+    out.append(cta("Benieuwd welke aanpak past?", "Je hoeft nog niet te kiezen. Vertel me wat er speelt, dan bekijken we in een gratis gesprek wat er nodig is.", foto=True))
     out.append('<script src="/assets/js/diensten.js"></script>')
     return "\n\n".join(out)
 
@@ -113,13 +125,33 @@ def read(n): return fill(open(os.path.join(SRC, n), encoding="utf-8").read())
 FOOTER_CONTACT = read("footer-contact.html")
 CSS = re.sub(r"\s*\n\s*", "", re.sub(r"/\*.*?\*/", "", open(os.path.join(OUT, "assets/css/style.css"), encoding="utf-8").read(), flags=re.S))
 
+# Gegevens voor zoekmachines (schema.org)
+ORG = {
+ "@type": "ProfessionalService", "@id": DOMAIN + "/#organisatie", "name": "Pulse & Pixel", "url": DOMAIN + "/",
+ "logo": DOMAIN + "/assets/img/logo-tagline.svg", "image": DOMAIN + "/assets/img/og-image.jpg",
+ "founder": {"@type": "Person", "name": "Rémon", "jobTitle": "Oprichter", "url": DOMAIN + "/over-remon/", "sameAs": ["https://www.linkedin.com/in/rdk94/"]},
+ "description": "Innovatie en optimalisatie met een hartslag: strategie, coaching, facilitatie en realisatie.",
+ "telephone": "+31615955884", "address": {"@type": "PostalAddress", "addressLocality": "Rotterdam", "addressCountry": "NL"},
+}
+
 def shell(path, title, desc, body, robots):
     current = ' aria-current="page"'
     nav = "\n".join(f'<a href="{h}"{current if h == path else ""}>{n}</a>' for h, n in NAV)
+    foot_nav = "\n".join(f'<a href="{h}"{current if h == path else ""}>{n}</a>' for h, n in NAV[1:])
     url = DOMAIN + path
+    data = [ORG] if path in ("/", "/diensten/") else []
+    if path == "/diensten/":
+        data += [{"@type": "Service", "name": d["name"], "description": d["intro"], "url": f"{url}#{d['id']}", "provider": {"@id": ORG["@id"]}, "areaServed": "NL"} for d in SERVICES]
+    kruimel = dict(NAV).get(path)
+    if kruimel and path != "/":
+        data.append({"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": DOMAIN + "/"},
+            {"@type": "ListItem", "position": 2, "name": kruimel, "item": url}]})
+    # Bedankt en 404 horen niet in Google en krijgen dus geen canonical
+    canon = "" if robots == "noindex" else f'<link rel="canonical" href="{url}">\n'
     ld = ""
-    if path == "/":
-        ld = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Pulse & Pixel","url":"https://pulseandpixel.nl/","logo":"https://pulseandpixel.nl/assets/img/logo-tagline.svg","image":"https://pulseandpixel.nl/assets/img/og-image.jpg","description":"Innovatie en optimalisatie met een hartslag: strategie, coaching, facilitatie en realisatie.","telephone":"+31615955884","address":{"@type":"PostalAddress","addressLocality":"Rotterdam","addressCountry":"NL"}}</script>'
+    if data:
+        ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": data}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c") + "</script>"
     return f'''<!doctype html>
 <html lang="nl">
 <head>
@@ -128,8 +160,7 @@ def shell(path, title, desc, body, robots):
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <meta name="robots" content="{robots}">
-<link rel="canonical" href="{url}">
-<link rel="preload" href="/assets/fonts/outfit-400.woff2" as="font" type="font/woff2" crossorigin>
+{canon}<link rel="preload" href="/assets/fonts/outfit-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/outfit-500.woff2" as="font" type="font/woff2" crossorigin>
 <style>{CSS}</style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -145,6 +176,7 @@ def shell(path, title, desc, body, robots):
 <meta property="og:image" content="{DOMAIN}/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo van Pulse &amp; Pixel, innovatie en optimalisatie met een hartslag, naast een foto van Rémon op een kruk">
 <meta name="twitter:card" content="summary_large_image">
 {ld}
 {ANALYTICS}
@@ -166,6 +198,9 @@ def shell(path, title, desc, body, robots):
 <footer class="site-footer">
 <div class="in">
 <img class="logo" src="/assets/img/logo-tagline.svg" width="411" height="110" alt="Pulse &amp; Pixel – innovatie en optimalisatie met een hartslag">
+<nav class="col" aria-label="Menu onderaan">
+{foot_nav}
+</nav>
 <div class="col">
 {FOOTER_CONTACT}</div>
 <div class="col muted">
@@ -173,35 +208,37 @@ def shell(path, title, desc, body, robots):
 <a href="/algemene-voorwaarden/">Algemene voorwaarden</a>
 </div>
 </div>
-<div class="bar"><div>© {YEAR} Pulse &amp; Pixel · KvK 97338664 · BTW NL005264117B51</div></div>
+<div class="bar"><div>© {YEAR} Pulse &amp; Pixel · KvK 97338664 · <span class="nowrap">BTW NL005264117B51</span></div></div>
 </footer>
 </body>
 </html>
 '''
 
-BEDANKT = '''<section style="max-width: 1200px; margin: 0 auto; padding: 104px 32px">
+BEDANKT = '''<section class="wrap pt-l pb-l">
 <div class="cta">
 <div class="avatar"><img src="/assets/img/remon-avatar.webp" srcset="/assets/img/remon-avatar-120.webp 120w, /assets/img/remon-avatar.webp 240w" sizes="104px" width="240" height="238" alt=""></div>
-<h1 style="margin: 8px 0 0; line-height: 1.05; font-weight: 500; letter-spacing: -0.03em">Bedankt voor je bericht!</h1>
-<p>Ik lees het zelf en neem contact met je op om een moment te kiezen. Haast? Bel me gerust.</p>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 8px">
+<h1>Bedankt voor je bericht!</h1>
+<svg class="beat" aria-hidden="true" width="220" height="24" viewBox="0 0 440 48" fill="none" stroke="#D80130" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M2 40 H160 L172 36 L182 40 H200 L210 46 L222 6 L234 44 L242 38 H260 L276 32 L290 40 H438"></path></svg>
+<p>Ik lees het zelf en neem contact met je op om een moment te kiezen. Haast? Bel me gerust op <a class="nowrap" href="tel:+31615955884">06 15 955 884</a>.</p>
+<div class="btns btns-mid">
 <a href="/" class="btn btn-primary">Terug naar home</a>
-<a href="tel:+31615955884" class="btn btn-secondary">Bel 06 15 955 884</a>
+<a href="/over-remon/" class="btn btn-secondary">Meer over mij</a>
 </div>
 </div>
 </section>'''
-NOTFOUND = '''<section style="max-width: 1200px; margin: 0 auto; padding: 104px 32px">
+NOTFOUND = '''<section class="wrap pt-l pb-l">
 <p class="eyebrow">404</p>
-<h1 style="margin: 0 0 24px; line-height: 1.0; font-weight: 500; letter-spacing: -0.03em">Deze pagina heeft geen hartslag.</h1>
-<p style="margin: 0 0 36px; font-size: 20px; color: #3D4247; max-width: 560px">De pagina die je zoekt bestaat niet (meer). Misschien vind je het via een van deze links.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 16px"><a href="/" class="btn btn-primary">Naar home</a><a href="/diensten/" class="btn btn-secondary">Bekijk diensten</a></div>
+<h1>Deze pagina heeft geen hartslag.</h1>
+<svg class="pulse mb-m" aria-hidden="true" viewBox="0 0 1200 48"><path d="M0 40 H770" stroke="#111111" stroke-width="1"></path><g fill="#5E8FB0"><rect x="786" y="35" width="10" height="10"></rect><rect x="812" y="30" width="10" height="10"></rect><rect x="842" y="34" width="9" height="9"></rect><rect x="876" y="25" width="8" height="8"></rect><rect x="914" y="31" width="8" height="8"></rect></g><g fill="#07BCD4"><rect x="956" y="20" width="7" height="7"></rect><rect x="1002" y="27" width="6" height="6"></rect><rect x="1052" y="16" width="6" height="6"></rect><rect x="1106" y="22" width="5" height="5"></rect><rect x="1162" y="12" width="5" height="5"></rect></g></svg>
+<p class="lead mb-l">De pagina die je zoekt bestaat niet (meer). Misschien vind je het via een van deze links.</p>
+<div class="btns"><a href="/" class="btn btn-primary">Naar home</a><a href="/diensten/" class="btn btn-secondary">Bekijk diensten</a><a href="/contact/" class="btn btn-secondary">Contact</a></div>
 </section>'''
 
 PAGES = [
- ("/", "index.html", "Pulse & Pixel | Innovatie en optimalisatie met een hartslag", "Strategie, coaching, facilitatie en realisatie. Rémon helpt organisaties digitaal vernieuwen zonder de mens uit het oog te verliezen.", read("home.html"), "index,follow"),
- ("/diensten/", "diensten/index.html", "Diensten | Pulse & Pixel", "Van richting bepalen tot het werk afmaken: strategie, coaching, facilitatie en realisatie, altijd met het team erbij.", diensten(), "index,follow"),
- ("/over-remon/", "over-remon/index.html", "Over Rémon | Pulse & Pixel", "Iemand van de inhoud én van de mensen: ervaring als COO, innovator, product owner en projectmanager, aangevuld met NLP en systemisch werken.", read("over-remon.html"), "index,follow"),
- ("/contact/", "contact/index.html", "Contact | Pulse & Pixel", "Vraag een gratis, vrijblijvende kennismaking aan met Pulse & Pixel. Bel 06 15 955 884 of stuur een bericht.", read("contact.html"), "index,follow"),
+ ("/", "index.html", "Pulse & Pixel | Innovatie en optimalisatie met een hartslag", "Strategie, coaching, facilitatie en realisatie. Rémon helpt organisaties digitaal vernieuwen, met oog voor de mensen die ermee werken.", read("home.html"), "index,follow"),
+ ("/diensten/", "diensten/index.html", "Strategie, coaching, facilitatie en realisatie | Pulse & Pixel", "Van richting bepalen tot het werk afmaken: strategie, coaching, facilitatie en realisatie, altijd met het team erbij.", diensten(), "index,follow"),
+ ("/over-remon/", "over-remon/index.html", "Over Rémon, oprichter van Pulse & Pixel", "Iemand van de inhoud én van de mensen: ervaring als COO, innovator, product owner en projectmanager, aangevuld met NLP en systemisch werken.", read("over-remon.html"), "index,follow"),
+ ("/contact/", "contact/index.html", "Contact en gratis kennismaken | Pulse & Pixel", "Vraag een gratis, vrijblijvende kennismaking aan met Pulse & Pixel. Bel 06 15 955 884 of stuur een bericht.", read("contact.html"), "index,follow"),
  ("/privacy/", "privacy/index.html", "Privacyverklaring | Pulse & Pixel", "Hoe Pulse & Pixel omgaat met je persoonsgegevens.", read("privacy.html"), "index,follow"),
  ("/algemene-voorwaarden/", "algemene-voorwaarden/index.html", "Algemene voorwaarden | Pulse & Pixel", "De algemene voorwaarden van Pulse & Pixel.", read("voorwaarden.html"), "index,follow"),
  ("/bedankt/", "bedankt/index.html", "Bedankt | Pulse & Pixel", "Bedankt voor je bericht.", BEDANKT, "noindex"),
